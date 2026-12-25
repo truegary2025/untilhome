@@ -1,0 +1,16 @@
+{
+ "tabular_ensemble": {
+  "auc": 0.7175,
+  "ap": 0.71,
+  "logloss": 0.6182,
+  "top20_precision": 0.7753,
+  "base_rate": 0.4973
+ },
+ "blend_text": {
+  "auc": 0.7228,
+  "ap": 0.7147,
+  "logloss": 0.6139,
+  "top20_precision": 0.7799,
+  "base_rate": 0.4973
+ }
+}

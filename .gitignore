@@ -1,0 +1,19 @@
+# Data (download from Kaggle; never redistribute)
+data/
+*.zip
+*.tar
+*.npz
+*.npy
+
+# Binary assets served by the live demo
+site/model/*.onnx
+site/img/
+*.mp4
+*.jpg
+*.png
+
+# Local state
+*.db
+__pycache__/
+.venv/
+.env

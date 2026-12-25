@@ -1,0 +1,19 @@
+[Unit]
+Description=UntilHome demo API (isolated from Stock Insight)
+After=network.target
+
+[Service]
+User=www-data
+WorkingDirectory=/opt/untilhome/backend
+Environment=PORT=18810
+Environment=DB_PATH=/opt/untilhome/data/untilhome.db
+Environment=PETS_JSON=/opt/untilhome/site/pets.json
+Environment=CORS_ORIGIN=https://untilhome.floweropen.cloud
+ExecStart=/usr/bin/python3 /opt/untilhome/backend/app.py
+Restart=on-failure
+NoNewPrivileges=true
+ProtectSystem=strict
+ReadWritePaths=/opt/untilhome/data
+
+[Install]
+WantedBy=multi-user.target

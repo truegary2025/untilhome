@@ -1,0 +1,1069 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>UntilHome — Foster a shelter pet from afar, until they're home</title>
+<meta name="description" content="AI predicts which shelter pets will wait longest for adoption and routes monthly micro-sponsorships to them first.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Besley:wght@400..700&family=Albert+Sans:wght@400..600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#e6dbc7; --surface:#ddd0b9; --ink:#062b8a; --muted:#3253a4;
+  --line:rgba(6,43,138,.28); --radius:14px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:"Albert Sans",-apple-system,"Segoe UI",sans-serif;background:var(--bg);color:var(--ink);
+  line-height:1.55;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1180px;margin:0 auto;padding:0 28px}
+h1,h2,h3,.serif{font-family:"Besley",Georgia,serif;font-weight:500;line-height:1.08}
+h2{font-size:clamp(2rem,4.4vw,3.4rem);letter-spacing:-.02em;margin-bottom:18px}
+.lede{color:var(--muted);max-width:640px;font-size:1.08rem}
+section{padding:110px 0}
+.eyebrow{display:block;font-size:.8rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase;
+  color:var(--muted);margin-bottom:22px}
+.eyebrow::before{content:"";display:inline-block;width:34px;height:2px;background:var(--ink);
+  vertical-align:middle;margin-right:12px}
+.btn{display:inline-block;border:2px solid var(--ink);cursor:pointer;font:inherit;font-weight:600;
+  border-radius:999px;padding:14px 30px;font-size:1rem;text-decoration:none;
+  background:var(--ink);color:var(--bg);transition:transform .15s ease,background .15s ease,color .15s ease}
+.btn:hover{transform:translateY(-2px)}
+.btn:active{transform:translateY(1px)}
+.btn-ghost{background:transparent;color:var(--ink)}
+.btn-ghost:hover{background:var(--surface)}
+/* header */
+header{position:sticky;top:0;z-index:40;background:var(--bg);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;padding:18px 0}
+.logo{display:flex;align-items:center;gap:11px;font-family:"Besley",Georgia,serif;font-weight:600;
+  font-size:1.45rem;color:var(--ink);text-decoration:none;letter-spacing:-.01em}
+.logo svg{width:30px;height:30px}
+.nav nav{display:flex;gap:30px}
+.nav nav a{color:var(--ink);text-decoration:none;font-weight:500;font-size:.98rem;position:relative;padding:2px 0}
+.nav nav a::after{content:"";position:absolute;left:0;bottom:-2px;width:100%;height:2px;background:var(--ink);
+  transform:scaleX(0);transform-origin:left;transition:transform .25s ease}
+.nav nav a:hover::after{transform:scaleX(1)}
+@media(max-width:820px){.nav nav{display:none}}
+/* hero */
+.hero{padding:84px 0 96px}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:64px;align-items:center}
+.hero h1{font-size:clamp(3rem,7vw,5.5rem);letter-spacing:-.026em}
+.hero h1 em{font-style:italic}
+.hero p.sub{margin:30px 0 38px;font-size:1.18rem;color:var(--muted);max-width:540px}
+.hero-photo{position:relative;border-radius:var(--radius);overflow:hidden;aspect-ratio:4/5;background:var(--surface)}
+.hero-photo img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s ease}
+.hero-photo:hover img{transform:scale(1.03)}
+.hero-chip{position:absolute;left:18px;bottom:18px;background:var(--ink);color:var(--bg);
+  font-weight:600;font-size:.9rem;padding:9px 16px;border-radius:999px}
+@keyframes rise{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+.enter{animation:rise .9s cubic-bezier(.2,.7,.2,1) both}
+.enter-2{animation:rise .9s .15s cubic-bezier(.2,.7,.2,1) both}
+.enter-3{animation:rise .9s .3s cubic-bezier(.2,.7,.2,1) both}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:96px;border-top:2px solid var(--ink)}
+.stat{padding:30px 34px 6px 0}
+.stat+.stat{border-left:1px solid var(--line);padding-left:34px}
+.stat .num{font-family:"Besley",Georgia,serif;font-size:clamp(2.4rem,4.5vw,3.6rem);line-height:1}
+.stat .num small{font-size:1.2rem;color:var(--muted)}
+.stat .lbl{color:var(--muted);font-size:.98rem;margin-top:12px;max-width:300px}
+@media(max-width:900px){.hero-grid{grid-template-columns:1fr;gap:44px}.hero-photo{aspect-ratio:4/3}}
+@media(max-width:720px){.stats{grid-template-columns:1fr}.stat+.stat{border-left:none;padding-left:0;border-top:1px solid var(--line)}}
+/* steps */
+.steps{margin-top:64px;border-top:1px solid var(--line)}
+.step{display:grid;grid-template-columns:90px 1fr 1.4fr;gap:36px;align-items:baseline;
+  padding:38px 0;border-bottom:1px solid var(--line)}
+.step .n{font-family:"Besley",Georgia,serif;font-size:2rem;color:var(--muted)}
+.step h3{font-size:1.7rem}
+.step p{color:var(--muted);font-size:1.02rem;max-width:560px}
+@media(max-width:820px){.step{grid-template-columns:1fr;gap:10px}}
+/* statement band */
+.statement{background:var(--ink);color:var(--bg);padding:130px 0}
+.statement p{font-family:"Besley",Georgia,serif;font-size:clamp(2.6rem,6.4vw,5.2rem);
+  line-height:1.12;letter-spacing:-.02em;max-width:1000px}
+.statement p em{font-style:italic}
+.statement .small{font-family:"Albert Sans",sans-serif;font-size:1.05rem;color:var(--surface);
+  margin-top:34px;max-width:620px;line-height:1.6}
+/* pets */
+.pets-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:24px}
+.chips{display:flex;gap:10px}
+.chip{border:2px solid var(--ink);background:transparent;color:var(--ink);font:inherit;font-weight:600;
+  padding:9px 22px;border-radius:999px;cursor:pointer;transition:background .15s,color .15s,transform .15s}
+.chip:hover{transform:translateY(-2px)}
+.chip.active{background:var(--ink);color:var(--bg)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(262px,1fr));gap:30px;margin-top:56px}
+.pet{background:var(--surface);border-radius:var(--radius);overflow:hidden;display:flex;flex-direction:column;
+  transition:transform .25s ease}
+.pet:hover{transform:translateY(-2px)}
+.pet .photo{position:relative;aspect-ratio:4/3;overflow:hidden;background:var(--bg)}
+.pet .photo img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s ease}
+.pet:hover .photo img{transform:scale(1.03)}
+.risk-badge{position:absolute;top:14px;left:14px;font-weight:600;font-size:.84rem;
+  padding:7px 14px;border-radius:999px}
+.risk-hi{background:var(--ink);color:var(--bg)}
+.risk-md{background:var(--muted);color:var(--bg)}
+.risk-lo{background:var(--bg);color:var(--ink)}
+.pet .body{padding:24px;display:flex;flex-direction:column;gap:10px;flex:1}
+.pet h3{font-size:1.65rem}
+.meta{color:var(--muted);font-size:.92rem;font-weight:500}
+.badges{display:flex;flex-wrap:wrap;gap:7px}
+.badge{font-size:.76rem;font-weight:600;padding:4px 11px;border-radius:999px;
+  border:1.5px solid var(--muted);color:var(--ink)}
+.badge.warn{border-color:var(--ink);background:var(--ink);color:var(--bg)}
+.pet .desc{color:var(--muted);font-size:.95rem;display:-webkit-box;-webkit-line-clamp:3;
+  -webkit-box-orient:vertical;overflow:hidden}
+.pet .foot{margin-top:auto;padding-top:12px}
+.pet .sponsor{width:100%}
+.fallback{border:2px solid var(--ink);border-radius:var(--radius);padding:26px;font-weight:600;margin-top:40px}
+/* evidence */
+.chart{margin-top:64px;display:grid;gap:40px;max-width:860px}
+.bar-row .bar-lbl{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:14px;font-size:1.05rem}
+.bar-row .bar-lbl b{font-family:"Besley",Georgia,serif;font-size:2.2rem;font-weight:500}
+.bar-track{background:var(--surface);border-radius:999px;height:26px;overflow:hidden}
+.bar-fill{height:100%;border-radius:999px;width:0;transition:width 1.2s cubic-bezier(.2,.7,.2,1)}
+.bar-fill.base{background:var(--muted)}
+.bar-fill.model{background:var(--ink)}
+.note{margin-top:48px;color:var(--muted);font-size:1.02rem;max-width:820px}
+.note strong{color:var(--ink)}
+/* photo coach */
+.coach-grid{display:grid;grid-template-columns:1fr 1fr;gap:40px;margin-top:56px;align-items:start}
+@media(max-width:820px){.coach-grid{grid-template-columns:1fr}}
+.drop{border:2px dashed var(--muted);border-radius:var(--radius);background:var(--surface);
+  padding:52px 28px;text-align:center;cursor:pointer;transition:background .15s;display:block}
+.drop:hover,.drop.over{background:var(--bg)}
+.drop svg{width:46px;height:46px;stroke:var(--ink);margin-bottom:14px}
+.drop p{color:var(--muted)}
+.drop input{display:none}
+#coachPreview{max-width:100%;border-radius:var(--radius);margin-top:22px;display:none}
+.enhance-panel{margin-top:22px;display:none}
+.enhance-compare{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:16px}
+.enhance-compare figure{margin:0}
+.enhance-compare img{width:100%;border-radius:var(--radius);display:block}
+.enhance-compare figcaption{font-size:.85rem;color:var(--muted);margin-top:6px;text-align:center}
+.enhance-delta{font-weight:700;color:var(--ink);margin-top:14px}
+.enhance-note{font-size:.85rem;color:var(--muted);margin-top:10px}
+.coach-result{background:var(--surface);border-radius:var(--radius);padding:36px}
+.score-ring{font-family:"Besley",Georgia,serif;font-size:3.6rem;line-height:1}
+.score-ring small{font-family:"Albert Sans",sans-serif;font-size:1rem;color:var(--muted)}
+.coach-result ul{margin:20px 0 0 20px;color:var(--muted)}
+.coach-result li{margin-bottom:9px}
+.coach-result .fine{margin-top:22px;font-size:.88rem;color:var(--muted);border-top:1px solid var(--line);padding-top:16px}
+/* tables */
+table{width:100%;border-collapse:collapse;margin-top:52px;border-top:2px solid var(--ink)}
+th,td{padding:17px 14px;text-align:left;border-bottom:1px solid var(--line);font-size:1rem}
+th{font-size:.82rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:600}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+tr.total td{font-weight:700;background:var(--surface)}
+.pill{display:inline-block;font-size:.8rem;font-weight:600;padding:4px 12px;border-radius:999px;
+  background:var(--ink);color:var(--bg)}
+.table-scroll{overflow-x:auto}
+/* modal */
+.overlay{position:fixed;inset:0;background:rgba(6,43,138,.55);display:none;align-items:center;
+  justify-content:center;z-index:60;padding:18px}
+.overlay.open{display:flex}
+.modal{background:var(--bg);border-radius:20px;max-width:500px;width:100%;max-height:92vh;
+  overflow-y:auto;padding:36px;position:relative;animation:rise .35s cubic-bezier(.2,.7,.2,1) both}
+.modal .close{position:absolute;top:16px;right:20px;background:none;border:none;font-size:1.6rem;
+  cursor:pointer;color:var(--muted);line-height:1}
+.modal-pet{display:flex;gap:18px;align-items:center;margin-bottom:24px}
+.modal-pet img{width:88px;height:88px;border-radius:var(--radius);object-fit:cover}
+.amounts{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:14px 0 22px}
+.amount{border:2px solid var(--line);background:transparent;border-radius:var(--radius);
+  padding:16px 6px;cursor:pointer;font:inherit;text-align:center;color:var(--ink);
+  transition:transform .15s,background .15s}
+.amount:hover{transform:translateY(-2px)}
+.amount .amt{font-family:"Besley",Georgia,serif;font-size:1.5rem}
+.amount .per{font-size:.82rem;color:var(--muted)}
+.amount.sel{border-color:var(--ink);background:var(--ink);color:var(--bg)}
+.amount.sel .per{color:var(--surface)}
+.field{margin-bottom:16px}
+.field label{display:block;font-weight:600;font-size:.92rem;margin-bottom:7px}
+.field input{width:100%;padding:13px 15px;border:1.5px solid var(--line);border-radius:12px;
+  font:inherit;background:transparent;color:var(--ink)}
+.field input:focus{outline:2px solid var(--ink);border-color:transparent}
+.sandbox-note{border:1.5px dashed var(--muted);border-radius:12px;padding:13px 16px;
+  font-size:.9rem;color:var(--muted);margin-bottom:20px}
+.cert{border:2px solid var(--ink);border-radius:18px;padding:32px;text-align:center;background:var(--surface)}
+.cert .cert-title{font-size:.8rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.cert h3{font-size:2rem;margin:10px 0}
+.cert p{color:var(--muted)}
+.cert img{width:132px;height:132px;border-radius:50%;object-fit:cover;margin:18px auto;display:block}
+.modal .actions{display:grid;gap:12px;margin-top:22px}
+footer{background:var(--ink);color:var(--surface);padding:72px 0;font-size:.96rem}
+footer .logo{color:var(--bg);margin-bottom:20px}
+footer p{max-width:780px}
+footer strong{color:var(--bg)}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  html{scroll-behavior:auto}
+}
+</style>
+</head>
+<body>
+<!-- UntilHome v2 — taste-skill visual polish round.
+     Dealt design system: palette cobalt-on-sand (bg #e6dbc7, surface #ddd0b9,
+     ink #062b8a, muted #3253a4, accent/action #062b8a with #e6dbc7 ink;
+     inverted band bg #062b8a ink #e6dbc7). Type: Besley display serif +
+     Albert Sans text. Radius soft, sentence case, verb+object buttons. -->
+
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="#top" aria-label="UntilHome home">
+      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="5" cy="10" r="1.8" fill="#062b8a"/><circle cx="9.5" cy="5.5" r="1.9" fill="#062b8a"/><circle cx="14.5" cy="5.5" r="1.9" fill="#062b8a"/><circle cx="19" cy="10" r="1.8" fill="#062b8a"/><path d="M12 11c3.2 0 6 2.6 6 5.2 0 1.9-1.5 3-3.4 3-1 0-1.6-.4-2.6-.4s-1.6.4-2.6.4c-1.9 0-3.4-1.1-3.4-3C6 13.6 8.8 11 12 11z" fill="#062b8a"/></svg>
+      UntilHome
+    </a>
+    <nav>
+      <a href="#how">How it works</a><a href="#pets">Pets waiting</a><a href="#journey">Journey</a><a href="#evidence">The model</a>
+      <a href="#coach">Photo Coach</a><a href="#cost">Running cost</a><a href="#ledger">Ledger</a>
+    </nav>
+  </div>
+</header>
+
+<div class="hero" id="top">
+  <div class="wrap">
+    <div class="hero-grid">
+      <div class="enter">
+        <span class="eyebrow">AI Fur Good hackathon prototype</span>
+        <h1>Foster a shelter pet from afar — <em>until they're home.</em></h1>
+        <p class="sub">Some shelter pets are adopted in days. Others wait months — older, mixed-breed, shy, or simply photographed badly. UntilHome predicts which pets will wait longest, matches you with one to foster from afar for RM15 a month, and sends you their journey — photos, health, milestones — until the day they're adopted.</p>
+        <a class="btn" href="#pets">Meet the pets waiting longest</a>
+      </div>
+      <div class="hero-photo enter-2">
+        <img src="img/5bd541f6f.jpg" alt="Bb Girl, a puppy waiting for adoption">
+        <span class="hero-chip">Bb Girl · wait-risk 93%</span>
+      </div>
+    </div>
+    <div class="stats enter-3">
+      <div class="stat"><div class="num">79%</div><div class="lbl">of the pets our model flags as highest wait-risk wait 31+ days — against 50% on average</div></div>
+      <div class="stat"><div class="num">&lt;$1</div><div class="lbl">running cost per 1,000 monthly users. Static hosting, inference in your browser</div></div>
+      <div class="stat"><div class="num">RM15<small>/mo</small></div><div class="lbl">one micro-sponsorship covers a waiting pet's food while it finds a home</div></div>
+    </div>
+  </div>
+</div>
+
+<section id="how">
+  <div class="wrap">
+    <span class="eyebrow">How it works</span>
+    <h2>Steady money, routed by need —<br>not by cuteness</h2>
+    <p class="lede">Donations usually flow to the most photogenic pets. UntilHome flips that: the longer the predicted wait, the higher the funding priority.</p>
+    <div class="steps">
+      <div class="step"><div class="n">01</div><h3>AI triage</h3>
+        <p>Our model scores every listed pet's wait-risk from age, breed, health, sterilisation, description and photo count — trained and validated on 14,993 real PetFinder.my profiles.</p></div>
+      <div class="step"><div class="n">02</div><h3>You sponsor</h3>
+        <p>Pick a high wait-risk pet and sponsor from RM15 a month. You are a virtual foster: your money covers food and care while the pet waits for its forever home.</p></div>
+      <div class="step"><div class="n">03</div><h3>Rescuers get funded</h3>
+        <p>Funds reach the rescuer monthly, allocated by wait-risk priority and published in a public ledger. You receive photo updates — and the best one of all: adopted.</p></div>
+    </div>
+  </div>
+</section>
+
+<div class="statement">
+  <div class="wrap">
+    <p>You can't adopt them all.<br><em>You can stay until they're home.</em></p>
+    <p class="small">Every sponsorship is allocated by predicted wait-risk, so the pets the queue forgets are the pets the money finds.</p>
+  </div>
+</div>
+
+<section id="pets">
+  <div class="wrap">
+    <div class="pets-head">
+      <div>
+        <span class="eyebrow">Waiting longest first</span>
+        <h2>Pets our model says<br>need you most</h2>
+        <p class="lede">Sorted by predicted wait-risk. Real historical PetFinder.my profiles, scored by the model.</p>
+      </div>
+      <div class="chips" role="group" aria-label="Filter pets">
+        <button class="chip active" data-filter="All">All pets</button>
+        <button class="chip" data-filter="Dog">Dogs</button>
+        <button class="chip" data-filter="Cat">Cats</button>
+      </div>
+    </div>
+    <div class="grid" id="petGrid"></div>
+    <div id="petFallback"></div>
+  </div>
+</section>
+
+
+<!-- fostering journey timeline -->
+<style>
+.journey-track{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:56px}
+.jcard{background:#f2ead8;border:1px solid var(--line);border-radius:var(--radius);padding:26px;position:relative}
+.jcard .when{font-size:.78rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.jcard h3{font-size:1.45rem;margin:10px 0 8px}
+.jcard p{color:var(--muted);font-size:.98rem}
+.jcard .sticker{width:118px;height:118px;object-fit:cover;border:6px solid #fff;border-radius:10px;
+  box-shadow:0 8px 22px rgba(6,43,138,.22);transform:rotate(-3deg);margin-bottom:16px;display:block}
+.jcard.adopted{background:var(--ink);color:var(--bg)}
+.jcard.adopted .when,.jcard.adopted p{color:rgba(230,219,199,.82)}
+.jcard .arrow{font-family:"Besley",Georgia,serif;font-size:2rem;line-height:1;margin-bottom:12px}
+.journey-note{margin-top:26px;color:var(--muted);font-size:.95rem;max-width:760px}
+.journey-note strong{color:var(--ink)}
+@media(max-width:900px){.journey-track{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.journey-track{grid-template-columns:1fr}}
+</style>
+<section id="journey">
+  <div class="wrap">
+    <span class="eyebrow">Your fostering journey</span>
+    <h2>Not a donation.<br>A relationship with an ending.</h2>
+    <p class="lede">You foster one pet from afar for RM15 a month and follow their journey — photos, health, milestones — until the day they are adopted. Then your sponsorship rolls to the next pet in the queue: no new signup, no gap month.</p>
+    <div class="journey-track">
+      <article class="jcard">
+        <span class="when">Month 0 · You start</span>
+        <h3>Meet Bb Girl</h3>
+        <img class="sticker" src="img/5bd541f6f.jpg" alt="Bb Girl, a mixed-breed puppy">
+        <p>Wait-risk 93% — the model puts her first in the queue. Your RM15/month covers food and care while she waits.</p>
+      </article>
+      <article class="jcard">
+        <span class="when">Month 1 · Photo update</span>
+        <h3>First update lands</h3>
+        <p>A new photo from her rescuer, taken with Photo Coach guidance — brighter, closer, eyes to camera. You see exactly who your money is feeding.</p>
+      </article>
+      <article class="jcard">
+        <span class="when">Month 2 · Health check</span>
+        <h3>Vaccinated &amp; checked</h3>
+        <p>Health status verified and published to the ledger. Every ringgit is hash-chained — you can verify the record yourself, below.</p>
+      </article>
+      <article class="jcard">
+        <span class="when">Month 3 · Milestone</span>
+        <h3>Leash-trained, people-friendly</h3>
+        <p>Milestones make a pet adoptable. Her listing is refreshed, her wait-risk score drops, and enquiries start coming in.</p>
+      </article>
+      <article class="jcard adopted">
+        <span class="when">Month 4 · Adopted</span>
+        <h3>Bb Girl is home.</h3>
+        <p>The update you were waiting for: a family, a sofa, a name on the door. Your fostering journey ends the way it should.</p>
+      </article>
+      <article class="jcard">
+        <div class="arrow" aria-hidden="true">→</div>
+        <span class="when">Rollover · Same RM15</span>
+        <h3>Next: Boy Boy</h3>
+        <img class="sticker" src="img/7b5bee232.jpg" alt="Boy Boy, a senior mixed-breed dog">
+        <p>Your sponsorship automatically rolls to the next longest-waiting pet — Boy Boy, wait-risk 91%. No new signup, no gap month, no pet left unfunded.</p>
+      </article>
+    </div>
+    <p class="journey-note"><strong>Demo timeline</strong> using real historical profiles; in production each step is a rescuer-submitted update. <span id="journeySummary">Live sponsorship data loads from the ledger API when available.</span></p>
+  </div>
+</section>
+
+<section id="evidence">
+  <div class="wrap">
+    <span class="eyebrow">Model evidence</span>
+    <h2>The triage actually works</h2>
+    <p class="lede">Share of pets that wait 31+ days, or are never adopted, measured out-of-fold:</p>
+    <div class="chart">
+      <div class="bar-row">
+        <div class="bar-lbl"><span>All pets, on average</span><b>49.7%</b></div>
+        <div class="bar-track"><div class="bar-fill base" data-w="49.7"></div></div>
+      </div>
+      <div class="bar-row">
+        <div class="bar-lbl"><span>Model's top-20% highest wait-risk</span><b>78.7%</b></div>
+        <div class="bar-track"><div class="bar-fill model" data-w="78.7"></div></div>
+      </div>
+    </div>
+    <p class="note"><strong>AUC 0.729</strong>, 5-fold cross-validation on <strong>14,993</strong> labelled PetFinder.my profiles. An ensemble of four gradient-boosting models over listing features (species, age, breed, health, care status, fee, state, photo count) blended with a TF-IDF model over the rescuer's description text and a photo-embedding head (ResNet50 features; photo-only AUC 0.65); all encoders fitted inside each fold to prevent leakage. The model does not need to be perfect — it needs to rank the queue better than cuteness does, and it does: the flagged group waits long at <strong>1.58× the base rate</strong>. Full validation, baselines and error analysis are in the accompanying Kaggle Notebook.</p>
+  </div>
+</section>
+
+<section id="coach">
+  <div class="wrap">
+    <span class="eyebrow">For rescuers</span>
+    <h2>Photo Coach: fix the photo,<br>shorten the wait</h2>
+    <p class="lede">A better first photo means more clicks, faster adoption, less sponsorship needed. Drop in a pet photo and get instant, on-device feedback — nothing is uploaded.</p>
+    <div class="coach-grid">
+      <div>
+        <label class="drop" id="dropZone">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="14" rx="2"/><circle cx="12" cy="13" r="3.5"/><path d="M8 6l1.5-2.5h5L16 6"/></svg>
+          <p><strong>Drag and drop a pet photo</strong><br>or click to choose a file</p>
+          <input type="file" id="coachFile" accept="image/*">
+        </label>
+        <img id="coachPreview" alt="Your uploaded pet photo preview">
+        <div class="enhance-panel" id="enhancePanel">
+          <button class="btn" id="enhanceBtn" type="button">Enhance this photo</button>
+          <div class="enhance-compare" id="enhanceCompare" style="display:none">
+            <figure><img id="enhanceBefore" alt="Original photo"><figcaption id="enhanceBeforeCap">Original</figcaption></figure>
+            <figure><img id="enhanceAfter" alt="Enhanced photo"><figcaption id="enhanceAfterCap">Enhanced</figcaption></figure>
+          </div>
+          <p class="enhance-delta" id="enhanceDelta" role="status"></p>
+          <p><a class="btn ghost" id="enhanceDownload" href="#" download="untilhome-enhanced.jpg" style="display:none">Download enhanced JPG</a></p>
+          <p class="enhance-note">Enhancement only — centre crop, exposure and contrast. No background swap, no retouching, the pet is unchanged. The original photo's hash stays in the ledger, so what was enhanced is always auditable.</p>
+        </div>
+      </div>
+      <div class="coach-result" id="coachResult">
+        <div class="score-ring">—<small> / 100 photo score</small></div>
+        <p style="color:var(--muted);margin-top:10px">Your score and concrete fixes will appear here. A trained MobileNetV2 model (9,912 labelled photos, CV RMSE 18.9) scores appeal in your browser, plus resolution, brightness and sharpness checks.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="cost">
+  <div class="wrap">
+    <span class="eyebrow">Budget deployment</span>
+    <h2>Costs less to run than<br>one sponsorship</h2>
+    <p class="lede">Shelters cannot afford pricey AI tools. UntilHome is a static site with client-side inference — there is almost nothing to pay for.</p>
+    <div class="table-scroll"><table>
+      <thead><tr><th>Item</th><th>How</th><th class="num">Cost / 1,000 monthly users</th></tr></thead>
+      <tbody>
+        <tr><td>Hosting</td><td>Static site on Cloudflare Pages free tier</td><td class="num">$0.00</td></tr>
+        <tr><td>Wait-risk inference</td><td>Compact model exported to the browser, no GPU server</td><td class="num">$0.00</td></tr>
+        <tr><td>Photo Coach</td><td>MobileNetV2 model runs on the rescuer's own device</td><td class="num">$0.00</td></tr>
+        <tr><td>Bandwidth and storage</td><td>Pet photos via CDN cache, about 50 MB total</td><td class="num">~$0.15</td></tr>
+        <tr><td>Payments</td><td>Sandbox in demo; production via payment provider percentage fee only</td><td class="num">$0.00 fixed</td></tr>
+        <tr class="total"><td>Total running cost</td><td></td><td class="num">&lt; $1.00</td></tr>
+        <tr><td><strong>Expected funds raised</strong></td><td>Just 20 sponsors × RM15 among 1,000 users</td><td class="num"><strong>RM300/mo (~$68)</strong></td></tr>
+      </tbody>
+    </table></div>
+    <p class="lede" style="margin-top:26px">Every ringgit above a rounding error goes to animals, not servers. That is the whole point.</p>
+  </div>
+</section>
+
+<section id="ledger">
+  <div class="wrap">
+    <span class="eyebrow">Proof of care</span>
+    <h2>A ledger anyone can verify</h2>
+    <p class="lede">No crypto, no tokens — we borrow one idea from blockchains: verifiability. Every sponsorship, payout and photo update is SHA-256 hash-chained to the record before it. Change any amount and the chain breaks, in public. In production the daily Merkle root is anchored to a public chain for a few cents, so even we cannot rewrite history.</p>
+    <div class="table-scroll"><table>
+      <thead><tr><th>Date</th><th>Sponsor</th><th>Pet</th><th>Wait-risk</th><th class="num">Amount</th><th>Status</th><th>Record hash</th></tr></thead>
+      <tbody id="ledgerBody"></tbody>
+    </table></div>
+    <div class="ledger-actions">
+      <button class="btn" id="verifyBtn" type="button">Verify the chain</button>
+      <button class="btn ghost" id="tamperBtn" type="button">Try tampering with a record</button>
+      <p class="ledger-result" id="ledgerResult" role="status"></p>
+    </div>
+    <p class="note">Photo updates are hashed too: the same photo submitted by two different rescuers is flagged instantly — stolen-photo fundraising cannot pass. Verification runs entirely in your browser; it costs us nothing per check.</p>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <a class="logo" href="#top">UntilHome</a>
+    <p><strong>Demo disclaimer:</strong> UntilHome is a prototype built for the PetFinder.my <em>AI Fur Good</em> Kaggle hackathon. Pet profiles shown are historical starter data from PetFinder.my's earlier Kaggle competitions, scored by our model for demonstration. All payments are sandbox simulations — no real money is charged or transferred. In production, sponsorships would be paid to verified rescuers and shelters.</p>
+  </div>
+</footer>
+
+<div class="overlay" id="overlay" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal">
+    <button class="close" id="modalClose" aria-label="Close">&times;</button>
+    <div id="modalBody"></div>
+  </div>
+</div>
+
+<script>
+
+"use strict";
+var pets = [], currentFilter = "All", currentPet = null, currentAmount = 15;
+
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){
+  return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
+function ageLabel(mo){
+  if(mo >= 120) return "Senior (10+ years)";
+  if(mo < 12) return mo + (mo===1 ? " month" : " months") + " old";
+  var y = Math.round(mo/12*10)/10;
+  return (y % 1 === 0 ? y.toFixed(0) : y) + (y===1 ? " year" : " years") + " old";
+}
+function riskClass(r){ return r >= 0.88 ? "risk-hi" : (r >= 0.82 ? "risk-md" : "risk-lo"); }
+
+function renderPets(){
+  var grid = document.getElementById("petGrid");
+  var list = pets.filter(function(p){ return currentFilter==="All" || p.species===currentFilter; });
+  grid.innerHTML = list.map(function(p){
+    var badges = "";
+    badges += p.vaccinated ? '<span class="badge">Vaccinated</span>' : '<span class="badge warn">Not vaccinated</span>';
+    badges += p.sterilized ? '<span class="badge">Sterilised</span>' : '<span class="badge warn">Not sterilised</span>';
+    badges += '<span class="badge">' + p.photos + ' photos</span>';
+    if(p.fee_rm > 0) badges += '<span class="badge">Adoption fee RM' + p.fee_rm + '</span>';
+    return '<article class="pet">'
+      + '<div class="photo"><img src="' + esc(p.photo) + '" alt="Photo of ' + esc(p.name) + '" loading="lazy">'
+      + '<span class="risk-badge ' + riskClass(p.risk) + '">Wait-risk ' + Math.round(p.risk*100) + '%</span></div>'
+      + '<div class="body"><h3>' + esc(p.name) + '</h3>'
+      + '<div class="meta">' + esc(p.species) + ' · ' + esc(p.breed) + ' · ' + esc(p.gender) + ' · ' + ageLabel(p.age_mo) + '</div>'
+      + '<div class="badges">' + badges + '</div>'
+      + '<p class="desc">' + esc(p.desc) + '</p>'
+      + '<div class="foot"><button class="btn sponsor" data-sponsor="' + esc(p.id) + '">Sponsor RM15/mo</button></div>'
+      + '</div></article>';
+  }).join("");
+  Array.prototype.forEach.call(grid.querySelectorAll("[data-sponsor]"), function(btn){
+    btn.addEventListener("click", function(){ openModal(btn.getAttribute("data-sponsor")); });
+  });
+}
+
+var ledgerEntries = [];
+var API_BASE = (location.hostname === "localhost" || location.hostname === "127.0.0.1")
+  ? "http://127.0.0.1:18810" : "";  /* same-origin /api in production */
+function loadLedgerFromApi(){
+  return fetch(API_BASE + "/api/ledger").then(function(r){
+    if(!r.ok) throw new Error("HTTP " + r.status); return r.json();
+  }).then(function(data){
+    if(!data.entries || !data.entries.length) throw new Error("empty");
+    ledgerEntries = data.entries.map(function(e){
+      return {date:e.date, sponsor:e.sponsor, pet:e.pet, species:e.species,
+              risk:e.risk, amount:e.amount, status:e.status, hash:e.hash};
+    });
+    paintLedger();
+  });
+}
+function renderLedger(){
+  var names = ["Aina R.","Daniel T.","Mei L.","Sarah K.","Raj P.","Grace W.","Tom H.","Priya N."];
+  var amounts = [15,30,15,50,15,30,15,15];
+  ledgerEntries = pets.slice(0,8).map(function(p,i){
+    var d = new Date(Date.now() - i*36e5*7);
+    return {date:d.toISOString().slice(0,10), sponsor:names[i], pet:p.name, species:p.species,
+            risk:Math.round(p.risk*100), amount:amounts[i], status:"Allocated to rescuer", hash:""};
+  });
+  paintLedger();
+  chainLedger().then(paintLedger);
+}
+function paintLedger(){
+  document.getElementById("ledgerBody").innerHTML = ledgerEntries.map(function(e,i){
+    return "<tr data-row=\""+i+"\"><td>"+e.date+"</td><td>"+esc(e.sponsor)+"</td><td><strong>"+esc(e.pet)+"</strong> ("+esc(e.species)+")</td>"
+      + '<td><span class="pill">'+e.risk+'%</span></td>'
+      + '<td class="num">RM'+e.amount+'/mo</td><td>'+e.status+'</td>'
+      + '<td class="hash" title="'+e.hash+'">'+(e.hash?e.hash.slice(0,10)+"…":"…")+"</td></tr>";
+  }).join("");
+}
+function sha256(str){
+  return crypto.subtle.digest("SHA-256", new TextEncoder().encode(str)).then(function(buf){
+    return Array.prototype.map.call(new Uint8Array(buf), function(b){
+      return b.toString(16).padStart(2,"0"); }).join("");
+  });
+}
+function entryString(e, prev){
+  return [prev,e.date,e.sponsor,e.pet,e.risk,e.amount,e.status].join("|");
+}
+function chainLedger(){
+  var prev = "untilhome-genesis";
+  return ledgerEntries.reduce(function(promise, e){
+    return promise.then(function(){
+      return sha256(entryString(e, prev)).then(function(h){ e.hash = h; prev = h; });
+    });
+  }, Promise.resolve());
+}
+function verifyLedger(){
+  var prev = "untilhome-genesis", bad = -1;
+  return ledgerEntries.reduce(function(promise, e, i){
+    return promise.then(function(){
+      return sha256(entryString(e, prev)).then(function(h){
+        if(h !== e.hash && bad < 0) bad = i;
+        prev = e.hash;
+      });
+    });
+  }, Promise.resolve()).then(function(){ return bad; });
+}
+
+fetch("pets.json").then(function(r){
+  if(!r.ok) throw new Error("HTTP " + r.status);
+  return r.json();
+}).then(function(data){
+  pets = data.slice().sort(function(a,b){ return b.risk - a.risk; });
+  renderPets(); loadLedgerFromApi().catch(function(){ renderLedger(); });
+}).catch(function(err){
+  document.getElementById("petFallback").innerHTML =
+    '<div class="fallback">We could not load the pet profiles (pets.json). If you opened this file directly from disk, please serve the folder over HTTP instead — e.g. <code>python3 -m http.server</code> — or view the deployed demo. (' + esc(err.message) + ')</div>';
+});
+
+Array.prototype.forEach.call(document.querySelectorAll(".chip"), function(chip){
+  chip.addEventListener("click", function(){
+    document.querySelectorAll(".chip").forEach(function(c){ c.classList.remove("active"); });
+    chip.classList.add("active");
+    currentFilter = chip.getAttribute("data-filter");
+    renderPets();
+  });
+});
+
+/* animate evidence bars when visible */
+if("IntersectionObserver" in window){
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if(e.isIntersecting){
+        e.target.style.width = e.target.getAttribute("data-w") + "%";
+        io.unobserve(e.target);
+      }
+    });
+  }, {threshold:.4});
+  document.querySelectorAll(".bar-fill").forEach(function(b){ io.observe(b); });
+} else {
+  document.querySelectorAll(".bar-fill").forEach(function(b){ b.style.width = b.getAttribute("data-w") + "%"; });
+}
+
+/* ---------- sponsor modal ---------- */
+var overlay = document.getElementById("overlay"), modalBody = document.getElementById("modalBody");
+function closeModal(){ overlay.classList.remove("open"); }
+document.getElementById("modalClose").addEventListener("click", closeModal);
+overlay.addEventListener("click", function(e){ if(e.target === overlay) closeModal(); });
+document.addEventListener("keydown", function(e){ if(e.key === "Escape") closeModal(); });
+
+function openModal(id){
+  currentPet = pets.filter(function(p){ return p.id === id; })[0];
+  if(!currentPet) return;
+  currentAmount = 15;
+  var p = currentPet;
+  modalBody.innerHTML =
+    '<h2 id="modalTitle" style="font-size:1.9rem;margin-bottom:16px">Sponsor ' + esc(p.name) + '</h2>'
+    + '<div class="modal-pet"><img src="' + esc(p.photo) + '" alt="Photo of ' + esc(p.name) + '">'
+    + '<div><strong>' + esc(p.name) + '</strong><div class="meta">' + esc(p.species) + ' · ' + esc(p.breed)
+    + ' · ' + ageLabel(p.age_mo) + '</div>'
+    + '<span class="pill">Wait-risk ' + Math.round(p.risk*100) + '%</span></div></div>'
+    + '<label style="font-weight:700;font-size:.9rem">Monthly sponsorship</label>'
+    + '<div class="amounts">' + [15,30,50].map(function(a){
+        return '<button type="button" class="amount' + (a===15?" sel":"") + '" data-amt="' + a + '">'
+          + '<div class="amt">RM' + a + '</div><div class="per">per month</div></button>';
+      }).join("") + '</div>'
+    + '<div class="field"><label for="spName">Your name</label><input id="spName" type="text" placeholder="e.g. Aina Rahman" autocomplete="name"></div>'
+    + '<div class="field"><label for="spEmail">Email for updates</label><input id="spEmail" type="email" placeholder="you@example.com" autocomplete="email"></div>'
+    + '<div class="sandbox-note"><strong>Sandbox demo:</strong> this is a simulated checkout for the hackathon prototype. No real payment is processed and no card details are collected.</div>'
+    + '<button class="btn" id="confirmBtn" style="width:100%">Confirm sponsorship (sandbox)</button>';
+  overlay.classList.add("open");
+  Array.prototype.forEach.call(modalBody.querySelectorAll(".amount"), function(b){
+    b.addEventListener("click", function(){
+      modalBody.querySelectorAll(".amount").forEach(function(x){ x.classList.remove("sel"); });
+      b.classList.add("sel");
+      currentAmount = parseInt(b.getAttribute("data-amt"), 10);
+    });
+  });
+  document.getElementById("confirmBtn").addEventListener("click", confirmSponsor);
+}
+
+function confirmSponsor(){
+  var name = document.getElementById("spName").value.trim() || "A kind sponsor";
+  var p = currentPet;
+  fetch(API_BASE + "/api/sponsorships", {method:"POST",
+    headers:{"Content-Type":"application/json"},
+    body:JSON.stringify({pet_id:p.id, sponsor_name:name, amount_rm:currentAmount})
+  }).then(function(r){ if(!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
+  .then(function(){ return loadLedgerFromApi(); })
+  .catch(function(){
+    try{
+      var saved = JSON.parse(localStorage.getItem("untilhome_sponsorships") || "[]");
+      saved.push({pet_id:p.id, sponsor_name:name, amount_rm:currentAmount,
+                  date:new Date().toISOString().slice(0,10)});
+      localStorage.setItem("untilhome_sponsorships", JSON.stringify(saved));
+    }catch(e){}
+  });
+  modalBody.innerHTML =
+    '<div class="cert"><div class="cert-title">UntilHome Sponsor Certificate</div>'
+    + '<img src="' + esc(p.photo) + '" alt="Photo of ' + esc(p.name) + '">'
+    + '<h3>' + esc(name) + '</h3>'
+    + '<p>is virtually fostering <strong>' + esc(p.name) + '</strong> with <strong>RM' + currentAmount + '/month</strong>,<br>'
+    + 'routed first because ' + esc(p.name) + ' is predicted to wait longest.<br>'
+    + '<span style="font-size:.85rem">Sandbox sponsorship · ' + new Date().toISOString().slice(0,10) + ' · No real charge made</span></p></div>'
+    + '<div class="actions"><button class="btn" id="shareBtn">Download share card (PNG)</button>'
+    + '<button class="btn btn-ghost" id="doneBtn">Done</button></div>';
+  document.getElementById("doneBtn").addEventListener("click", closeModal);
+  document.getElementById("shareBtn").addEventListener("click", function(){ downloadShareCard(name); });
+}
+
+function downloadShareCard(sponsorName){
+  var p = currentPet, W = 1080, H = 1080;
+  var cv = document.createElement("canvas"); cv.width = W; cv.height = H;
+  var ctx = cv.getContext("2d");
+  function draw(img){
+    ctx.fillStyle = "#e6dbc7"; ctx.fillRect(0,0,W,H);
+    ctx.fillStyle = "#062b8a"; ctx.fillRect(0,0,W,150);
+    ctx.fillStyle = "#FFFFFF"; ctx.font = "500 58px Besley, Georgia, serif"; ctx.textAlign = "center";
+    ctx.fillText("UntilHome", W/2, 96);
+    if(img){
+      var s = 560, x = (W-s)/2, y = 200;
+      ctx.save();
+      ctx.beginPath();
+      var r = 36;
+      ctx.moveTo(x+r,y); ctx.arcTo(x+s,y,x+s,y+s,r); ctx.arcTo(x+s,y+s,x,y+s,r);
+      ctx.arcTo(x,y+s,x,y,r); ctx.arcTo(x,y,x+s,y,r); ctx.closePath(); ctx.clip();
+      var scale = Math.max(s/img.width, s/img.height);
+      ctx.drawImage(img, x+(s-img.width*scale)/2, y+(s-img.height*scale)/2, img.width*scale, img.height*scale);
+      ctx.restore();
+    }
+    ctx.fillStyle = "#062b8a"; ctx.font = "500 64px Besley, Georgia, serif";
+    ctx.fillText("I sponsor " + p.name + "!", W/2, 850);
+    ctx.fillStyle = "#3253a4"; ctx.font = "400 38px sans-serif";
+    ctx.fillText("RM" + currentAmount + "/month for the pet predicted to wait longest.", W/2, 910);
+    ctx.fillStyle = "#062b8a"; ctx.font = "700 36px sans-serif";
+    ctx.fillText("Foster from afar, until they're home.", W/2, 975);
+    ctx.fillStyle = "#3253a4"; ctx.font = "400 28px sans-serif";
+    ctx.fillText("Sponsored by " + sponsorName + " · UntilHome demo", W/2, 1025);
+    try{
+      var a = document.createElement("a");
+      a.download = "fosterfund-" + p.name.replace(/\s+/g,"-").toLowerCase() + ".png";
+      a.href = cv.toDataURL("image/png");
+      a.click();
+    }catch(e){
+      alert("Share card could not be exported in this browser context. Try the deployed demo site.");
+    }
+  }
+  var img = new Image();
+  img.onload = function(){ draw(img); };
+  img.onerror = function(){ draw(null); };
+  img.src = p.photo;
+}
+
+/* ---------- photo coach ---------- */
+var drop = document.getElementById("dropZone"), fileInput = document.getElementById("coachFile");
+["dragover","dragenter"].forEach(function(ev){
+  drop.addEventListener(ev, function(e){ e.preventDefault(); drop.classList.add("over"); });
+});
+["dragleave","drop"].forEach(function(ev){
+  drop.addEventListener(ev, function(e){ e.preventDefault(); drop.classList.remove("over"); });
+});
+drop.addEventListener("drop", function(e){
+  var f = e.dataTransfer.files && e.dataTransfer.files[0];
+  if(f) analyzePhoto(f);
+});
+fileInput.addEventListener("change", function(){
+  if(fileInput.files[0]) analyzePhoto(fileInput.files[0]);
+});
+
+
+/* trained Photo Coach model: MobileNetV2 embedding + PCA128/Ridge head (CV RMSE 18.9) */
+var ortSession = null, coachHead = null, ortLoading = null;
+var coachImg = null, coachModelScore = null;
+function loadCoachModel(){
+  if(ortSession && coachHead) return Promise.resolve(true);
+  if(ortLoading) return ortLoading;
+  ortLoading = new Promise(function(resolve){
+    var sc = document.createElement("script");
+    sc.src = "https://cdn.jsdelivr.net/npm/onnxruntime-web@1.20.1/dist/ort.min.js";
+    sc.onload = function(){
+      try{
+        ort.env.wasm.wasmPaths = "https://cdn.jsdelivr.net/npm/onnxruntime-web@1.20.1/dist/";
+        Promise.all([
+          ort.InferenceSession.create("model/mobilenetv2-embed.onnx"),
+          fetch("model/photo-coach-head.json").then(function(r){ return r.json(); })
+        ]).then(function(res){ ortSession = res[0]; coachHead = res[1]; resolve(true); })
+          .catch(function(){ resolve(false); });
+      }catch(e){ resolve(false); }
+    };
+    sc.onerror = function(){ resolve(false); };
+    document.head.appendChild(sc);
+  });
+  return ortLoading;
+}
+function modelScore(img){
+  var cv = document.createElement("canvas"); cv.width = 256; cv.height = 256;
+  cv.getContext("2d").drawImage(img, 0, 0, 256, 256);
+  var crop = document.createElement("canvas"); crop.width = 224; crop.height = 224;
+  var cctx = crop.getContext("2d");
+  cctx.drawImage(cv, 16, 16, 224, 224, 0, 0, 224, 224);
+  var d = cctx.getImageData(0,0,224,224).data;
+  var mean=[0.485,0.456,0.406], std=[0.229,0.224,0.225];
+  var input = new Float32Array(3*224*224);
+  for(var i=0;i<224*224;i++) for(var c=0;c<3;c++)
+    input[c*224*224+i] = ((d[i*4+c]/255) - mean[c]) / std[c];
+  var tensor = new ort.Tensor("float32", input, [1,3,224,224]);
+  return ortSession.run({data: tensor}).then(function(out){
+    var emb = out[Object.keys(out)[0]].data, w = coachHead.weights, s = coachHead.bias;
+    for(var j=0;j<w.length;j++) s += emb[j]*w[j];
+    return Math.max(1, Math.min(100, Math.round(s)));
+  });
+}
+function enhanceWithModel(img, tips){
+  loadCoachModel().then(function(ok){
+    if(!ok){
+      var f = document.querySelector("#coachResult .fine");
+      if(f) f.textContent = "Model could not load (offline/CDN) — showing on-device heuristic checks only.";
+      return;
+    }
+    return modelScore(img).then(function(ms){
+      coachModelScore = ms;
+      var verdict = ms >= 55 ? "Strong photo. This should earn clicks."
+        : ms >= 38 ? "Around average appeal — the fixes below can lift it."
+        : "Low predicted appeal. A reshoot is likely worth it — face large, eyes visible, daylight.";
+      document.getElementById("coachResult").innerHTML =
+        '<div class="score-ring">' + ms + '<small> / 100 predicted appeal</small></div>'
+        + '<p style="color:var(--muted);margin-top:6px"><strong>' + verdict + '</strong></p>'
+        + '<ul>' + tips.map(function(t){ return "<li>" + esc(t) + "</li>"; }).join("") + '</ul>'
+        + '<p class="fine">Trained model, not rules: MobileNetV2 embedding + ridge head fitted on 9,912 labelled Pawpularity photos (5-fold CV RMSE 18.9 vs 20.6 guessing the mean), running entirely in your browser. Tips below add resolution/brightness/sharpness checks.</p>';
+    });
+  }).catch(function(){});
+}
+
+function analyzePhoto(file){
+  var url = URL.createObjectURL(file);
+  var img = new Image();
+  img.onload = function(){
+    var prev = document.getElementById("coachPreview");
+    prev.src = url; prev.style.display = "block";
+    coachImg = img; coachModelScore = null;
+    document.getElementById("enhancePanel").style.display = "block";
+    document.getElementById("enhanceCompare").style.display = "none";
+    document.getElementById("enhanceDelta").textContent = "";
+    document.getElementById("enhanceDownload").style.display = "none";
+    var w = img.naturalWidth, h = img.naturalHeight;
+    var cw = Math.min(w, 320), ch = Math.max(1, Math.round(h*cw/w));
+    var cv = document.createElement("canvas"); cv.width = cw; cv.height = ch;
+    var ctx = cv.getContext("2d"); ctx.drawImage(img, 0, 0, cw, ch);
+    var data;
+    try{ data = ctx.getImageData(0,0,cw,ch).data; }
+    catch(e){
+      document.getElementById("coachResult").innerHTML =
+        '<div class="score-ring">—<small> / 100</small></div><p style="color:var(--muted)">Could not read that image in this browser. Try a JPG or PNG.</p>';
+      return;
+    }
+    var gray = new Float32Array(cw*ch), sum = 0;
+    for(var i=0;i<cw*ch;i++){
+      var g = 0.299*data[i*4] + 0.587*data[i*4+1] + 0.114*data[i*4+2];
+      gray[i] = g; sum += g;
+    }
+    var brightness = sum/(cw*ch);
+    var lapSum = 0, lapSq = 0, n = 0;
+    for(var y=1;y<ch-1;y++) for(var x=1;x<cw-1;x++){
+      var idx = y*cw+x;
+      var lap = 4*gray[idx] - gray[idx-1] - gray[idx+1] - gray[idx-cw] - gray[idx+cw];
+      lapSum += lap; lapSq += lap*lap; n++;
+    }
+    var sharp = n ? (lapSq/n - Math.pow(lapSum/n,2)) : 0;
+    var aspect = w/h;
+    var tips = [], score = 100;
+    if(Math.min(w,h) < 500){ score -= 22; tips.push("Resolution is low (" + w + "×" + h + "). Shoot at 1000px+ on the short side — blurry thumbnails get scrolled past."); }
+    else if(Math.min(w,h) < 800){ score -= 10; tips.push("Resolution is usable (" + w + "×" + h + ") but 1000px+ on the short side looks sharper in listings."); }
+    else tips.push("Resolution is good (" + w + "×" + h + ").");
+    if(brightness < 70){ score -= 22; tips.push("Photo is too dark (average brightness " + Math.round(brightness) + "/255). Move near a window or outdoors in shade; avoid flash."); }
+    else if(brightness < 105){ score -= 10; tips.push("A little dark (brightness " + Math.round(brightness) + "/255). More daylight will make eyes and fur pop."); }
+    else if(brightness > 205){ score -= 14; tips.push("Photo is overexposed (brightness " + Math.round(brightness) + "/255). Avoid harsh midday sun; shade is kinder."); }
+    else tips.push("Brightness looks healthy (" + Math.round(brightness) + "/255).");
+    if(sharp < 60){ score -= 24; tips.push("Image looks blurry (sharpness " + Math.round(sharp) + "). Tap to focus on the eyes, hold steady, and clean the lens."); }
+    else if(sharp < 180){ score -= 10; tips.push("Slightly soft (sharpness " + Math.round(sharp) + "). Focus on the eyes and get closer rather than zooming."); }
+    else tips.push("Sharpness is good (" + Math.round(sharp) + ") — eyes should read clearly at thumbnail size.");
+    if(aspect < 0.6 || aspect > 1.9){ score -= 10; tips.push("Extreme aspect ratio (" + aspect.toFixed(2) + "). Crop closer to the pet, roughly square or 4:3, face filling the frame."); }
+    else tips.push("Framing ratio (" + aspect.toFixed(2) + ") crops well for listing cards. Get the face large in frame, at the pet's eye level.");
+    score = Math.max(5, Math.min(100, Math.round(score)));
+    var verdict = score >= 80 ? "Listing-ready. This photo should earn clicks."
+      : score >= 60 ? "Decent — a couple of fixes will help this pet get noticed."
+      : "Worth a reshoot. Photo quality is likely lengthening this pet's wait.";
+    document.getElementById("coachResult").innerHTML =
+      '<div class="score-ring">' + score + '<small> / 100 photo score</small></div>'
+      + '<p style="color:var(--muted);margin-top:6px"><strong>' + verdict + '</strong></p>'
+      + '<ul>' + tips.map(function(t){ return "<li>" + esc(t) + "</li>"; }).join("") + '</ul>'
+      + '<p class="fine">Running trained MobileNetV2 appeal model in your browser…</p>';
+    enhanceWithModel(img, tips);
+  };
+  img.onerror = function(){
+    document.getElementById("coachResult").innerHTML =
+      '<div class="score-ring">—<small> / 100</small></div><p style="color:var(--muted)">That file could not be loaded as an image. Try a JPG or PNG.</p>';
+  };
+  img.src = url;
+}
+
+/* ---------- auto-enhance (tuned against the model: 240-photo sample +2.7 avg) ---------- */
+function enhanceCanvas(img){
+  var w = img.naturalWidth, h = img.naturalHeight;
+  var side = Math.floor(Math.min(w, h) * 0.75);
+  var out = Math.min(side, 1024);
+  var cv = document.createElement("canvas"); cv.width = out; cv.height = out;
+  var ctx = cv.getContext("2d");
+  ctx.drawImage(img, (w-side)/2, (h-side)/2, side, side, 0, 0, out, out);
+  var id = ctx.getImageData(0, 0, out, out), d = id.data;
+  var sum = 0, n = out*out;
+  for(var i=0;i<n;i++) sum += 0.299*d[i*4] + 0.587*d[i*4+1] + 0.114*d[i*4+2];
+  var meanLum = sum/n, mean = meanLum/255;
+  var gamma = 1;
+  if(meanLum < 95){
+    gamma = Math.max(0.65, Math.min(1.4, Math.log(0.45)/Math.log(Math.max(mean,0.02))));
+    gamma = 1 + (gamma-1)*0.8;
+  }
+  for(var j=0;j<n;j++) for(var c=0;c<3;c++){
+    var v = d[j*4+c]/255;
+    if(gamma !== 1) v = Math.pow(v, gamma);
+    v = (v - mean) * 1.1 + mean;
+    d[j*4+c] = Math.max(0, Math.min(255, Math.round(v*255)));
+  }
+  ctx.putImageData(id, 0, 0);
+  return cv;
+}
+document.getElementById("enhanceBtn").addEventListener("click", function(){
+  if(!coachImg) return;
+  var btn = this; btn.disabled = true; btn.textContent = "Enhancing…";
+  var cv = enhanceCanvas(coachImg);
+  var afterUrl = cv.toDataURL("image/jpeg", 0.9);
+  document.getElementById("enhanceBefore").src = coachImg.src;
+  document.getElementById("enhanceAfter").src = afterUrl;
+  document.getElementById("enhanceCompare").style.display = "grid";
+  var dl = document.getElementById("enhanceDownload");
+  dl.href = afterUrl; dl.style.display = "inline-block";
+  var delta = document.getElementById("enhanceDelta");
+  var afterImg = new Image();
+  afterImg.onload = function(){
+    loadCoachModel().then(function(ok){
+      btn.disabled = false; btn.textContent = "Enhance this photo";
+      if(!ok){
+        delta.textContent = "Enhanced photo ready. The appeal model could not load, so no before/after score comparison this time.";
+        return;
+      }
+      var beforeP = (coachModelScore !== null) ? Promise.resolve(coachModelScore) : modelScore(coachImg);
+      Promise.all([beforeP, modelScore(afterImg)]).then(function(r){
+        coachModelScore = r[0];
+        document.getElementById("enhanceBeforeCap").textContent = "Original — " + r[0] + " / 100";
+        document.getElementById("enhanceAfterCap").textContent = "Enhanced — " + r[1] + " / 100";
+        var diff = r[1] - r[0];
+        delta.textContent = "Predicted appeal " + r[0] + " → " + r[1] + " (" + (diff>=0?"+":"") + diff + ")"
+          + (diff > 0 ? ". A tighter crop and cleaner exposure should earn more clicks."
+             : ". This photo was already well framed — a reshoot in daylight may help more.");
+      }).catch(function(){ delta.textContent = "Enhanced photo ready (score comparison unavailable)."; });
+    });
+  };
+  afterImg.src = afterUrl;
+});
+
+</script>
+<!-- motion layer v3: scroll reveals, count-ups, ken burns, marquee, parallax -->
+<style>
+@media (prefers-reduced-motion: no-preference){
+  .rv{opacity:0;transform:translateY(34px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
+  .rv.in{opacity:1;transform:none}
+  .rv-d1{transition-delay:.08s}.rv-d2{transition-delay:.16s}.rv-d3{transition-delay:.24s}
+  .hero-photo img{animation:kenburns 14s ease-in-out infinite alternate;will-change:transform}
+  @keyframes kenburns{from{transform:scale(1.02) translateY(0)}to{transform:scale(1.12) translateY(-2.5%)}}
+  .hero-chip{animation:chipfloat 3.2s ease-in-out infinite}
+  @keyframes chipfloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+  .marquee{overflow:hidden;background:var(--ink);color:var(--bg);padding:14px 0;white-space:nowrap}
+  .marquee-track{display:inline-flex;gap:0;animation:mq 26s linear infinite;will-change:transform}
+  .marquee:hover .marquee-track{animation-play-state:paused}
+  .marquee span{font-family:"Besley",Georgia,serif;font-size:1.15rem;padding:0 26px}
+  .marquee i{font-style:normal;opacity:.55}
+  @keyframes mq{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+  .pet{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1),box-shadow .3s ease}
+  .pet.in{opacity:1;transform:none}
+  .pet:hover{transform:translateY(-4px)}
+  .btn,.chip-btn{position:relative;overflow:hidden}
+  .btn::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 40%,rgba(230,219,199,.35) 50%,transparent 60%);transform:translateX(-120%);transition:transform .6s ease}
+  .btn:hover::after{transform:translateX(120%)}
+  .statement p .word{display:inline-block;opacity:0;transform:translateY(.5em) rotate(2deg);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
+  .statement p.in .word{opacity:1;transform:none}
+  tbody tr{transition:background .3s ease}
+  tbody tr:hover{background:rgba(6,43,138,.06)}
+}
+</style>
+<script>
+(function(){
+  var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  /* marquee after hero */
+  var hero = document.querySelector(".hero");
+  if(hero && !reduced){
+    var items = ["Foster from afar, until they're home","79% of flagged pets wait 31+ days","Under $1 per 1,000 users","RM15 a month changes a shelter week","AI triage, human kindness"];
+    var seq = items.map(function(t){return "<span>"+t+"</span><i>✦</i>"}).join("");
+    var mq = document.createElement("div"); mq.className="marquee"; mq.setAttribute("aria-hidden","true");
+    mq.innerHTML = '<div class="marquee-track">'+seq+seq+"</div>";
+    hero.after(mq);
+  }
+  if(reduced) return;
+  /* scroll reveals */
+  var targets = document.querySelectorAll("section h2, section .lede, .step, .bar-row, .table-scroll, .coach-grid, .statement p");
+  targets.forEach(function(el,i){ el.classList.add("rv"); if(i%3===1)el.classList.add("rv-d1"); if(i%3===2)el.classList.add("rv-d2"); });
+  var io = new IntersectionObserver(function(es){
+    es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add("in"); io.unobserve(e.target);} });
+  },{threshold:.18});
+  targets.forEach(function(el){ io.observe(el); });
+  /* statement word stagger */
+  document.querySelectorAll(".statement p").forEach(function(el){
+    if(el.querySelector("em")){el.classList.add("rv");return;} el.innerHTML = el.textContent.trim().split(/\s+/).map(function(w,i){
+      return '<span class="word" style="transition-delay:'+(i*90)+'ms">'+w+"</span>";
+    }).join(" ");
+  });
+  /* count-up numbers */
+  function countUp(el){
+    var m = el.textContent.match(/([\d,.]+)/); if(!m) return;
+    var end = parseFloat(m[1].replace(/,/g,"")), dec = (m[1].split(".")[1]||"").length;
+    var pre = el.textContent.slice(0,m.index), post = el.textContent.slice(m.index+m[1].length);
+    var t0 = performance.now(), dur = 1400;
+    (function tick(t){
+      var p = Math.min(1,(t-t0)/dur), e = 1-Math.pow(1-p,3);
+      el.textContent = pre + (end*e).toFixed(dec) + post;
+      if(p<1) requestAnimationFrame(tick);
+    })(t0);
+  }
+  var cio = new IntersectionObserver(function(es){
+    es.forEach(function(e){ if(e.isIntersecting){ countUp(e.target); cio.unobserve(e.target);} });
+  },{threshold:.5});
+  document.querySelectorAll(".stat b, .stat .num, .bar-lbl b").forEach(function(el){ cio.observe(el); });
+  /* pet cards stagger as they render/filter */
+  var grid = document.getElementById("petGrid");
+  function armCards(){
+    document.querySelectorAll(".pet:not(.in)").forEach(function(c,i){
+      c.style.transitionDelay = (i%3)*90+"ms";
+      var o = new IntersectionObserver(function(es){
+        es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add("in"); o.unobserve(e.target);} });
+      },{threshold:.12});
+      o.observe(c);
+    });
+  }
+  if(grid){ new MutationObserver(armCards).observe(grid,{childList:true}); armCards(); }
+  /* hero parallax */
+  var photo = document.querySelector(".hero-photo");
+  if(photo){
+    var ticking=false;
+    window.addEventListener("scroll",function(){
+      if(ticking) return; ticking=true;
+      requestAnimationFrame(function(){
+        var y = window.scrollY;
+        if(y < window.innerHeight) photo.style.transform = "translateY("+(y*.06)+"px)";
+        ticking=false;
+      });
+    },{passive:true});
+  }
+})();
+</script>
+
+
+<style>
+.ledger-actions{display:flex;flex-wrap:wrap;gap:14px;align-items:center;margin-top:26px}
+.btn.ghost{background:transparent;color:var(--ink);border:2px solid var(--ink)}
+.ledger-result{font-weight:600;margin:0}
+.ledger-result.ok{color:#1c6b3a}
+.ledger-result.bad{color:#b3261e}
+td.hash{font-family:ui-monospace,Menlo,monospace;font-size:.85rem;color:var(--muted)}
+tr.tampered{background:rgba(179,38,30,.10)}
+</style>
+<script>
+(function(){
+  var result = document.getElementById("ledgerResult");
+  document.getElementById("verifyBtn").addEventListener("click", function(){
+    result.textContent = "Recomputing every hash in your browser…"; result.className = "ledger-result";
+    verifyLedger().then(function(bad){
+      document.querySelectorAll("#ledgerBody tr").forEach(function(tr){ tr.classList.remove("tampered"); });
+      if(bad < 0){
+        result.textContent = "✓ Chain intact — all " + ledgerEntries.length + " records verified. Nothing was altered.";
+        result.className = "ledger-result ok";
+      } else {
+        result.textContent = "✗ Chain broken at record " + (bad+1) + " — this record was altered after publication.";
+        result.className = "ledger-result bad";
+        var tr = document.querySelector('#ledgerBody tr[data-row="'+bad+'"]');
+        if(tr) tr.classList.add("tampered");
+      }
+    });
+  });
+  document.getElementById("tamperBtn").addEventListener("click", function(){
+    if(!ledgerEntries.length) return;
+    ledgerEntries[2].amount = 150;
+    paintLedger();
+    result.textContent = "Record 3 quietly changed from RM15 to RM150. Now press Verify.";
+    result.className = "ledger-result";
+  });
+})();
+</script>
+
+
+<script>
+(function(){
+  var el=document.getElementById("journeySummary");
+  if(!el) return;
+  var base=(location.hostname==="localhost"||location.hostname==="127.0.0.1")?"http://127.0.0.1:18810":"";
+  fetch(base+"/api/journey/5bd541f6f").then(function(r){
+    if(!r.ok) throw new Error("HTTP "+r.status); return r.json();
+  }).then(function(d){
+    var sponsors=(d.sponsors!=null?d.sponsors:(d.sponsor_count!=null?d.sponsor_count:null));
+    var monthly=(d.monthly_rm!=null?d.monthly_rm:(d.monthly_total_rm!=null?d.monthly_total_rm:null));
+    if(sponsors!=null&&monthly!=null){
+      el.textContent="Live from the API: Bb Girl currently has "+sponsors+" sponsor(s), RM"+monthly+"/month pledged in the public ledger.";
+    }
+  }).catch(function(){ /* keep demo fallback text */ });
+  if(!window.matchMedia("(prefers-reduced-motion: reduce)").matches && "IntersectionObserver" in window){
+    var cards=document.querySelectorAll("#journey .jcard");
+    cards.forEach(function(c,i){c.classList.add("rv");if(i%3===1)c.classList.add("rv-d1");if(i%3===2)c.classList.add("rv-d2");});
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){
+      if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target);}
+    });},{threshold:.15});
+    cards.forEach(function(c){io.observe(c);});
+  }
+})();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,15 @@
+{
+ "mobilenet_ridge": 20.085405763335064,
+ "mobilenet_ridge100": 19.748565023920502,
+ "mobilenet_pca128_ridge": 18.938585143681955,
+ "mobilenet_pca128_hgb": 18.974951792866097,
+ "mobilenet_pca64_mlp": 21.815668912684433,
+ "mobilenet+marks_ridge": 20.10232464135247,
+ "resnet_ridge": 20.953408307809376,
+ "resnet_ridge100": 19.936118926531805,
+ "resnet_pca128_ridge": 18.813601438973258,
+ "resnet_pca128_hgb": 18.778253680072424,
+ "resnet_pca64_mlp": 21.887222622525627,
+ "resnet+marks_ridge": 20.9686720523536,
+ "marks_only": 20.714806153529523
+}

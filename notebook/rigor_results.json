@@ -1,0 +1,336 @@
+{
+ "protocol": "v2 tabular+text (0.85/0.15), same features/hyper-params/seeds as train_v2.py; GroupKFold(5) by RescuerID vs StratifiedKFold(5, seed42) random OOF",
+ "n": 14993,
+ "n_rescuers": 5595,
+ "grouped_folds": [
+  {
+   "fold": 0,
+   "n_test": 2999,
+   "n_rescuers_test": 1117,
+   "test_base_rate": 0.4932,
+   "auc_tabular": 0.657,
+   "auc_blend": 0.6619
+  },
+  {
+   "fold": 1,
+   "n_test": 2999,
+   "n_rescuers_test": 1119,
+   "test_base_rate": 0.5362,
+   "auc_tabular": 0.6921,
+   "auc_blend": 0.6958
+  },
+  {
+   "fold": 2,
+   "n_test": 2999,
+   "n_rescuers_test": 1120,
+   "test_base_rate": 0.4745,
+   "auc_tabular": 0.6869,
+   "auc_blend": 0.6883
+  },
+  {
+   "fold": 3,
+   "n_test": 2998,
+   "n_rescuers_test": 1119,
+   "test_base_rate": 0.4787,
+   "auc_tabular": 0.6961,
+   "auc_blend": 0.6982
+  },
+  {
+   "fold": 4,
+   "n_test": 2998,
+   "n_rescuers_test": 1120,
+   "test_base_rate": 0.504,
+   "auc_tabular": 0.6777,
+   "auc_blend": 0.6813
+  }
+ ],
+ "grouped": {
+  "tabular": {
+   "auc": 0.6824,
+   "ap": 0.6756,
+   "logloss": 0.646,
+   "brier": 0.2264,
+   "top20_precision": 0.7426,
+   "top20_lift": 1.493,
+   "base_rate": 0.4973
+  },
+  "blend_text": {
+   "auc": 0.6854,
+   "ap": 0.6775,
+   "logloss": 0.6391,
+   "brier": 0.224,
+   "top20_precision": 0.7472,
+   "top20_lift": 1.503,
+   "base_rate": 0.4973
+  }
+ },
+ "random_reference": {
+  "blend_text": {
+   "auc": 0.7228,
+   "ap": 0.7147,
+   "logloss": 0.6139,
+   "brier": 0.2126,
+   "top20_precision": 0.7799,
+   "top20_lift": 1.568,
+   "base_rate": 0.4973
+  }
+ },
+ "delta_blend_grouped_minus_random": {
+  "auc": -0.0374,
+  "ap": -0.0372,
+  "top20_precision": -0.0327,
+  "logloss": 0.0252,
+  "brier": 0.0114
+ },
+ "calibration_grouped": {
+  "deciles": [
+   {
+    "decile": 1,
+    "n": 1500,
+    "mean_predicted": 0.2243,
+    "observed_rate": 0.26
+   },
+   {
+    "decile": 2,
+    "n": 1499,
+    "mean_predicted": 0.2999,
+    "observed_rate": 0.3336
+   },
+   {
+    "decile": 3,
+    "n": 1499,
+    "mean_predicted": 0.3515,
+    "observed_rate": 0.3636
+   },
+   {
+    "decile": 4,
+    "n": 1499,
+    "mean_predicted": 0.4022,
+    "observed_rate": 0.3896
+   },
+   {
+    "decile": 5,
+    "n": 1500,
+    "mean_predicted": 0.4533,
+    "observed_rate": 0.47
+   },
+   {
+    "decile": 6,
+    "n": 1499,
+    "mean_predicted": 0.5082,
+    "observed_rate": 0.501
+   },
+   {
+    "decile": 7,
+    "n": 1499,
+    "mean_predicted": 0.5693,
+    "observed_rate": 0.5337
+   },
+   {
+    "decile": 8,
+    "n": 1499,
+    "mean_predicted": 0.635,
+    "observed_rate": 0.6271
+   },
+   {
+    "decile": 9,
+    "n": 1499,
+    "mean_predicted": 0.7091,
+    "observed_rate": 0.6965
+   },
+   {
+    "decile": 10,
+    "n": 1500,
+    "mean_predicted": 0.8045,
+    "observed_rate": 0.798
+   }
+  ],
+  "ece": 0.0181,
+  "monotonic": true
+ },
+ "calibration_random": {
+  "deciles": [
+   {
+    "decile": 1,
+    "n": 1500,
+    "mean_predicted": 0.2192,
+    "observed_rate": 0.202
+   },
+   {
+    "decile": 2,
+    "n": 1499,
+    "mean_predicted": 0.2982,
+    "observed_rate": 0.2809
+   },
+   {
+    "decile": 3,
+    "n": 1499,
+    "mean_predicted": 0.3495,
+    "observed_rate": 0.3342
+   },
+   {
+    "decile": 4,
+    "n": 1499,
+    "mean_predicted": 0.4007,
+    "observed_rate": 0.3996
+   },
+   {
+    "decile": 5,
+    "n": 1500,
+    "mean_predicted": 0.4533,
+    "observed_rate": 0.432
+   },
+   {
+    "decile": 6,
+    "n": 1499,
+    "mean_predicted": 0.5099,
+    "observed_rate": 0.537
+   },
+   {
+    "decile": 7,
+    "n": 1499,
+    "mean_predicted": 0.5722,
+    "observed_rate": 0.5757
+   },
+   {
+    "decile": 8,
+    "n": 1499,
+    "mean_predicted": 0.6385,
+    "observed_rate": 0.6518
+   },
+   {
+    "decile": 9,
+    "n": 1499,
+    "mean_predicted": 0.7145,
+    "observed_rate": 0.7198
+   },
+   {
+    "decile": 10,
+    "n": 1500,
+    "mean_predicted": 0.8138,
+    "observed_rate": 0.84
+   }
+  ],
+  "ece": 0.0148,
+  "monotonic": true
+ },
+ "fairness_grouped_oof": {
+  "flag_threshold_top20": 0.6696,
+  "species": [
+   {
+    "slice": "cat",
+    "n": 6861,
+    "base_rate": 0.4508,
+    "flagged_n": 821,
+    "flag_rate": 0.1197,
+    "precision_when_flagged": 0.7101,
+    "lift_vs_slice_base": 1.575,
+    "auc_within_slice": 0.678
+   },
+   {
+    "slice": "dog",
+    "n": 8132,
+    "base_rate": 0.5365,
+    "flagged_n": 2178,
+    "flag_rate": 0.2678,
+    "precision_when_flagged": 0.7612,
+    "lift_vs_slice_base": 1.419,
+    "auc_within_slice": 0.6837
+   }
+  ],
+  "age_group": [
+   {
+    "slice": "0-2mo",
+    "n": 5986,
+    "base_rate": 0.3894,
+    "flagged_n": 287,
+    "flag_rate": 0.0479,
+    "precision_when_flagged": 0.6411,
+    "lift_vs_slice_base": 1.646,
+    "auc_within_slice": 0.6286
+   },
+   {
+    "slice": "3-6mo",
+    "n": 4228,
+    "base_rate": 0.5225,
+    "flagged_n": 733,
+    "flag_rate": 0.1734,
+    "precision_when_flagged": 0.719,
+    "lift_vs_slice_base": 1.376,
+    "auc_within_slice": 0.648
+   },
+   {
+    "slice": "7-12mo",
+    "n": 1997,
+    "base_rate": 0.6264,
+    "flagged_n": 831,
+    "flag_rate": 0.4161,
+    "precision_when_flagged": 0.7605,
+    "lift_vs_slice_base": 1.214,
+    "auc_within_slice": 0.6667
+   },
+   {
+    "slice": "13-36mo",
+    "n": 1824,
+    "base_rate": 0.6206,
+    "flagged_n": 832,
+    "flag_rate": 0.4561,
+    "precision_when_flagged": 0.7885,
+    "lift_vs_slice_base": 1.27,
+    "auc_within_slice": 0.718
+   },
+   {
+    "slice": "37mo+",
+    "n": 958,
+    "base_rate": 0.5564,
+    "flagged_n": 316,
+    "flag_rate": 0.3299,
+    "precision_when_flagged": 0.7658,
+    "lift_vs_slice_base": 1.376,
+    "auc_within_slice": 0.696
+   }
+  ],
+  "photo_group": [
+   {
+    "slice": "0 photos",
+    "n": 341,
+    "base_rate": 0.7243,
+    "flagged_n": 198,
+    "flag_rate": 0.5806,
+    "precision_when_flagged": 0.8081,
+    "lift_vs_slice_base": 1.116,
+    "auc_within_slice": 0.6394
+   },
+   {
+    "slice": "1-2 photos",
+    "n": 5593,
+    "base_rate": 0.5094,
+    "flagged_n": 1164,
+    "flag_rate": 0.2081,
+    "precision_when_flagged": 0.7405,
+    "lift_vs_slice_base": 1.454,
+    "auc_within_slice": 0.6766
+   },
+   {
+    "slice": "3-4 photos",
+    "n": 4392,
+    "base_rate": 0.4784,
+    "flagged_n": 777,
+    "flag_rate": 0.1769,
+    "precision_when_flagged": 0.7516,
+    "lift_vs_slice_base": 1.571,
+    "auc_within_slice": 0.6896
+   },
+   {
+    "slice": "5+ photos",
+    "n": 4667,
+    "base_rate": 0.484,
+    "flagged_n": 860,
+    "flag_rate": 0.1843,
+    "precision_when_flagged": 0.7384,
+    "lift_vs_slice_base": 1.525,
+    "auc_within_slice": 0.6837
+   }
+  ]
+ }
+}

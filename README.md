@@ -29,6 +29,8 @@ Payments in the demo are simulated (sandbox) and labelled as such. Demo pet prof
 
 Negative results are kept in the repo: feeding photo PCA features directly into the GBM hurt AUC (0.719, `notebook/train_v3.py`), and white balance / saturation / sharpening all *lowered* Photo Coach scores, so they were cut from Enhance.
 
+Rigor checks (`notebook/rigor_checks.py`, results in `notebook/rigor_results.json`): under GroupKFold by rescuer — no rescuer in both train and test — the tabular+text model reaches AUC 0.685 with top-20% precision 74.7% vs the 49.7% base rate (1.50×), so the triage value is not an artefact of rescuer leakage; predicted risk is monotonically calibrated across deciles (ECE 0.018), and precision-when-flagged beats each slice's own base rate for every species, age group and photo-count slice checked.
+
 ## Architecture
 
 ```mermaid
@@ -50,7 +52,7 @@ flowchart LR
 
 - Frontend is one static HTML file; Photo Coach inference happens entirely in the browser (zero server compute).
 - Backend is a single stdlib-only Python file + SQLite — no framework, no pip installs.
-- The 14 MB MobileNetV2 ONNX model and demo pet photos are binary assets served by the live demo (`/model/mobilenetv2-embed.onnx`); they are not committed here. Regenerate the model with `notebook/photo_coach/extract_embed.py` + `export_head2.py`, or download it from the demo into `site/model/`.
+- The 14 MB MobileNetV2 ONNX model and demo pet photos are binary assets served by the live demo (`/model/mobilenetv2-embed.onnx`); they are not committed here. Regenerate the model with `notebook/photo_coach/extract_embed.py` + `export_head2.py`, or download it from the demo into `site/model/`. The Writeup cover image is likewise a binary asset kept out of this repo; it is visible on the Kaggle Writeup page.
 
 ## Run locally
 

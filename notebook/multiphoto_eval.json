@@ -1,0 +1,61 @@
+{
+ "protocol": "mean of first <=3 photo embeddings; else identical to train_v3b",
+ "n_photos_total": 35288,
+ "photo_count_dist": {
+  "0": 341,
+  "1": 3075,
+  "2": 2518,
+  "3": 9059
+ },
+ "single_photo_reference": {
+  "photo_head_only_auc": 0.6515,
+  "blend_w0.2_auc": 0.7293,
+  "blend_w0.2_ap": 0.7201,
+  "blend_w0.2_top20": 0.7873
+ },
+ "photo_head_only": {
+  "auc": 0.6599,
+  "ap": 0.6463,
+  "top20_precision": 0.7002
+ },
+ "v2": {
+  "auc": 0.7228,
+  "ap": 0.7147,
+  "top20_precision": 0.7799
+ },
+ "blends": {
+  "0.05": {
+   "auc": 0.725,
+   "ap": 0.717,
+   "top20_precision": 0.7826
+  },
+  "0.1": {
+   "auc": 0.727,
+   "ap": 0.7189,
+   "top20_precision": 0.7829
+  },
+  "0.15": {
+   "auc": 0.7288,
+   "ap": 0.7205,
+   "top20_precision": 0.7873
+  },
+  "0.2": {
+   "auc": 0.7303,
+   "ap": 0.7217,
+   "top20_precision": 0.7899
+  },
+  "0.25": {
+   "auc": 0.7314,
+   "ap": 0.7225,
+   "top20_precision": 0.7926
+  },
+  "0.3": {
+   "auc": 0.732,
+   "ap": 0.7227,
+   "top20_precision": 0.7946
+  }
+ },
+ "blend_w0.2_auc_gain_vs_single": 0.001,
+ "stop_loss_threshold": 0.003,
+ "adopt": false
+}

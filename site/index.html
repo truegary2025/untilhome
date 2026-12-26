@@ -44,6 +44,8 @@ header{position:sticky;top:0;z-index:40;background:var(--bg);border-bottom:1px s
 .nav nav a::after{content:"";position:absolute;left:0;bottom:-2px;width:100%;height:2px;background:var(--ink);
   transform:scaleX(0);transform-origin:left;transition:transform .25s ease}
 .nav nav a:hover::after{transform:scaleX(1)}
+.lang-toggle{margin-left:20px;padding:8px 18px;min-height:44px;cursor:pointer;flex:none}
+.lang-toggle:hover{background:var(--surface)}
 /* hero */
 .hero{padding:84px 0 96px}
 .hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:64px;align-items:center}
@@ -253,6 +255,33 @@ td .hash,td code{word-break:break-all}
   .enhance-compare{gap:10px}
   footer{padding:48px 0}
 }
+/* community: fostering challenge + share studio */
+.challenge-head{display:flex;flex-wrap:wrap;gap:24px;align-items:flex-end;justify-content:space-between;margin-top:8px}
+.challenge-progress{flex:1;min-width:240px;max-width:460px}
+.challenge-progress .bar-track{margin-top:10px}
+.challenge-meta{display:flex;justify-content:space-between;gap:16px;font-weight:600}
+.badge-chip{display:inline-block;background:var(--ink);color:var(--bg);font-weight:700;
+  padding:9px 18px;border-radius:999px}
+.challenge-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:18px;margin-top:44px}
+.day-card{background:var(--surface);border:2px solid transparent;border-radius:var(--radius);
+  padding:22px;display:flex;flex-direction:column;gap:10px}
+.day-card.done{border-color:var(--ink)}
+.day-card .day-n{font-size:.8rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.day-card h3{font-size:1.35rem}
+.day-card p{color:var(--muted);font-size:.95rem;flex:1}
+.day-card .day-pet{font-weight:700}
+.day-card .btn{padding:11px 18px;min-height:44px;text-align:center}
+.day-card.done .check-btn{background:var(--bg);color:var(--ink)}
+.share-studio{display:grid;grid-template-columns:minmax(240px,340px) 1fr;gap:44px;margin-top:72px;align-items:start}
+.share-preview{width:100%;max-width:320px;aspect-ratio:9/16;border-radius:18px;border:2px solid var(--ink);
+  background:var(--surface);display:block;margin:0 auto}
+.share-controls{background:var(--surface);border-radius:var(--radius);padding:30px}
+.share-controls label{display:block;font-weight:600;margin-bottom:8px}
+.share-controls select{width:100%;padding:13px 15px;border:1.5px solid var(--line);border-radius:12px;
+  font:inherit;background:var(--bg);color:var(--ink);min-height:48px;margin-bottom:20px}
+.share-actions{display:grid;gap:12px}
+.share-status{margin-top:16px;color:var(--muted);font-size:.94rem;min-height:1.4em}
+@media(max-width:820px){.share-studio{grid-template-columns:1fr;gap:28px}.share-controls{padding:24px 20px}}
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important}
   html{scroll-behavior:auto}
@@ -273,9 +302,10 @@ td .hash,td code{word-break:break-all}
       UntilHome
     </a>
     <nav>
-      <a href="#how">How it works</a><a href="#pets">Pets waiting</a><a href="#journey">Journey</a><a href="#evidence">The model</a>
-      <a href="#coach">Photo Coach</a><a href="#cost">Running cost</a><a href="#impact">Impact</a><a href="#ledger">Ledger</a>
+      <a href="#how" data-i18n="nav_how">How it works</a><a href="#pets" data-i18n="nav_pets">Pets waiting</a><a href="#journey" data-i18n="nav_journey">Journey</a><a href="#evidence" data-i18n="nav_model">The model</a>
+      <a href="#coach" data-i18n="nav_coach">Photo Coach</a><a href="#cost" data-i18n="nav_cost">Running cost</a><a href="#impact" data-i18n="nav_impact">Impact</a><a href="#community" data-i18n="nav_community">Community</a><a href="#ledger" data-i18n="nav_ledger">Ledger</a>
     </nav>
+    <button class="chip lang-toggle" id="langToggle" type="button" aria-label="Switch language / Tukar bahasa">BM</button>
   </div>
 </header>
 
@@ -283,20 +313,20 @@ td .hash,td code{word-break:break-all}
   <div class="wrap">
     <div class="hero-grid">
       <div class="enter">
-        <span class="eyebrow">AI Fur Good hackathon prototype</span>
-        <h1>Foster a shelter pet from afar — <em>until they're home.</em></h1>
-        <p class="sub">Some shelter pets are adopted in days. Others wait months — older, mixed-breed, shy, or simply photographed badly. UntilHome predicts which pets will wait longest, matches you with one to foster from afar for RM15 a month, and sends you their journey — photos, health, milestones — until the day they're adopted.</p>
-        <a class="btn" href="#pets">Meet the pets waiting longest</a>
+        <span class="eyebrow" data-i18n="hero_eyebrow">AI Fur Good hackathon prototype</span>
+        <h1 data-i18n="hero_h1">Foster a shelter pet from afar — <em>until they're home.</em></h1>
+        <p class="sub" data-i18n="hero_sub">Some shelter pets are adopted in days. Others wait months — older, mixed-breed, shy, or simply photographed badly. UntilHome predicts which pets will wait longest, matches you with one to foster from afar for RM15 a month, and sends you their journey — photos, health, milestones — until the day they're adopted.</p>
+        <a class="btn" href="#pets" data-i18n="hero_cta">Meet the pets waiting longest</a>
       </div>
       <div class="hero-photo enter-2">
         <img src="img/5bd541f6f.jpg" alt="Bb Girl, a puppy waiting for adoption" fetchpriority="high">
-        <span class="hero-chip">Bb Girl · wait-risk 93%</span>
+        <span class="hero-chip" data-i18n="hero_chip">Bb Girl · wait-risk 93%</span>
       </div>
     </div>
     <div class="stats enter-3">
-      <div class="stat"><div class="num">79%</div><div class="lbl">of the pets our model flags as highest wait-risk wait 31+ days — against 50% on average</div></div>
-      <div class="stat"><div class="num">&lt;$1</div><div class="lbl">running cost per 1,000 monthly users. Static hosting, inference in your browser</div></div>
-      <div class="stat"><div class="num">RM15<small>/mo</small></div><div class="lbl">one micro-sponsorship covers a waiting pet's food while it finds a home</div></div>
+      <div class="stat"><div class="num">79%</div><div class="lbl" data-i18n="stat1">of the pets our model flags as highest wait-risk wait 31+ days — against 50% on average</div></div>
+      <div class="stat"><div class="num">&lt;$1</div><div class="lbl" data-i18n="stat2">running cost per 1,000 monthly users. Static hosting, inference in your browser</div></div>
+      <div class="stat"><div class="num">RM15<small data-i18n="per_mo">/mo</small></div><div class="lbl" data-i18n="stat3">one micro-sponsorship covers a waiting pet's food while it finds a home</div></div>
     </div>
   </div>
 </div>
@@ -328,14 +358,14 @@ td .hash,td code{word-break:break-all}
   <div class="wrap">
     <div class="pets-head">
       <div>
-        <span class="eyebrow">Waiting longest first</span>
-        <h2>Pets our model says<br>need you most</h2>
-        <p class="lede">Sorted by predicted wait-risk. Real historical PetFinder.my profiles, scored by the model.</p>
+        <span class="eyebrow" data-i18n="pets_eyebrow">Waiting longest first</span>
+        <h2 data-i18n="pets_h2">Pets our model says<br>need you most</h2>
+        <p class="lede" data-i18n="pets_lede">Sorted by predicted wait-risk. Real historical PetFinder.my profiles, scored by the model.</p>
       </div>
       <div class="chips" role="group" aria-label="Filter pets">
-        <button class="chip active" data-filter="All">All pets</button>
-        <button class="chip" data-filter="Dog">Dogs</button>
-        <button class="chip" data-filter="Cat">Cats</button>
+        <button class="chip active" data-filter="All" data-i18n="filter_all">All pets</button>
+        <button class="chip" data-filter="Dog" data-i18n="filter_dog">Dogs</button>
+        <button class="chip" data-filter="Cat" data-i18n="filter_cat">Cats</button>
       </div>
     </div>
     <div class="grid" id="petGrid"></div>
@@ -363,45 +393,45 @@ td .hash,td code{word-break:break-all}
 </style>
 <section id="journey">
   <div class="wrap">
-    <span class="eyebrow">Your fostering journey</span>
-    <h2>Not a donation.<br>A relationship with an ending.</h2>
-    <p class="lede">You foster one pet from afar for RM15 a month and follow their journey — photos, health, milestones — until the day they are adopted. Then your sponsorship rolls to the next pet in the queue: no new signup, no gap month.</p>
+    <span class="eyebrow" data-i18n="j_eyebrow">Your fostering journey</span>
+    <h2 data-i18n="j_h2">Not a donation.<br>A relationship with an ending.</h2>
+    <p class="lede" data-i18n="j_lede">You foster one pet from afar for RM15 a month and follow their journey — photos, health, milestones — until the day they are adopted. Then your sponsorship rolls to the next pet in the queue: no new signup, no gap month.</p>
     <div class="journey-track">
       <article class="jcard">
-        <span class="when">Month 0 · You start</span>
-        <h3>Meet Bb Girl</h3>
+        <span class="when" data-i18n="j0_when">Month 0 · You start</span>
+        <h3 data-i18n="j0_h3">Meet Bb Girl</h3>
         <img class="sticker" loading="lazy" src="img/5bd541f6f.jpg" alt="Bb Girl, a mixed-breed puppy">
-        <p>Wait-risk 93% — the model puts her first in the queue. Your RM15/month covers food and care while she waits.</p>
+        <p data-i18n="j0_p">Wait-risk 93% — the model puts her first in the queue. Your RM15/month covers food and care while she waits.</p>
       </article>
       <article class="jcard">
-        <span class="when">Month 1 · Photo update</span>
-        <h3>First update lands</h3>
-        <p>A new photo from her rescuer, taken with Photo Coach guidance — brighter, closer, eyes to camera. You see exactly who your money is feeding.</p>
+        <span class="when" data-i18n="j1_when">Month 1 · Photo update</span>
+        <h3 data-i18n="j1_h3">First update lands</h3>
+        <p data-i18n="j1_p">A new photo from her rescuer, taken with Photo Coach guidance — brighter, closer, eyes to camera. You see exactly who your money is feeding.</p>
       </article>
       <article class="jcard">
-        <span class="when">Month 2 · Health check</span>
-        <h3>Vaccinated &amp; checked</h3>
-        <p>Health status verified and published to the ledger. Every ringgit is hash-chained — you can verify the record yourself, below.</p>
+        <span class="when" data-i18n="j2_when">Month 2 · Health check</span>
+        <h3 data-i18n="j2_h3">Vaccinated &amp; checked</h3>
+        <p data-i18n="j2_p">Health status verified and published to the ledger. Every ringgit is hash-chained — you can verify the record yourself, below.</p>
       </article>
       <article class="jcard">
-        <span class="when">Month 3 · Milestone</span>
-        <h3>Leash-trained, people-friendly</h3>
-        <p>Milestones make a pet adoptable. Her listing is refreshed, her wait-risk score drops, and enquiries start coming in.</p>
+        <span class="when" data-i18n="j3_when">Month 3 · Milestone</span>
+        <h3 data-i18n="j3_h3">Leash-trained, people-friendly</h3>
+        <p data-i18n="j3_p">Milestones make a pet adoptable. Her listing is refreshed, her wait-risk score drops, and enquiries start coming in.</p>
       </article>
       <article class="jcard adopted">
-        <span class="when">Month 4 · Adopted</span>
-        <h3>Bb Girl is home.</h3>
-        <p>The update you were waiting for: a family, a sofa, a name on the door. Your fostering journey ends the way it should.</p>
+        <span class="when" data-i18n="j4_when">Month 4 · Adopted</span>
+        <h3 data-i18n="j4_h3">Bb Girl is home.</h3>
+        <p data-i18n="j4_p">The update you were waiting for: a family, a sofa, a name on the door. Your fostering journey ends the way it should.</p>
       </article>
       <article class="jcard">
         <div class="arrow" aria-hidden="true">→</div>
-        <span class="when">Rollover · Same RM15</span>
-        <h3>Next: Boy Boy</h3>
+        <span class="when" data-i18n="j5_when">Rollover · Same RM15</span>
+        <h3 data-i18n="j5_h3">Next: Boy Boy</h3>
         <img class="sticker" loading="lazy" src="img/7b5bee232.jpg" alt="Boy Boy, a senior mixed-breed dog">
-        <p>Your sponsorship automatically rolls to the next longest-waiting pet — Boy Boy, wait-risk 91%. No new signup, no gap month, no pet left unfunded.</p>
+        <p data-i18n="j5_p">Your sponsorship automatically rolls to the next longest-waiting pet — Boy Boy, wait-risk 91%. No new signup, no gap month, no pet left unfunded.</p>
       </article>
     </div>
-    <p class="journey-note"><strong>Demo timeline</strong> using real historical profiles; in production each step is a rescuer-submitted update. <span id="journeySummary">Live sponsorship data loads from the ledger API when available.</span></p>
+    <p class="journey-note"><strong data-i18n="j_note_b">Demo timeline</strong> <span data-i18n="j_note">using real historical profiles; in production each step is a rescuer-submitted update.</span> <span id="journeySummary">Live sponsorship data loads from the ledger API when available.</span></p>
   </div>
 </section>
 
@@ -426,31 +456,31 @@ td .hash,td code{word-break:break-all}
 
 <section id="coach">
   <div class="wrap">
-    <span class="eyebrow">For rescuers</span>
-    <h2>Photo Coach: fix the photo,<br>shorten the wait</h2>
-    <p class="lede">A better first photo means more clicks, faster adoption, less sponsorship needed. Drop in a pet photo and get instant, on-device feedback — nothing is uploaded.</p>
+    <span class="eyebrow" data-i18n="coach_eyebrow">For rescuers</span>
+    <h2 data-i18n="coach_h2">Photo Coach: fix the photo,<br>shorten the wait</h2>
+    <p class="lede" data-i18n="coach_lede">A better first photo means more clicks, faster adoption, less sponsorship needed. Drop in a pet photo and get instant, on-device feedback — nothing is uploaded.</p>
     <div class="coach-grid">
       <div>
         <label class="drop" id="dropZone">
           <svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="14" rx="2"/><circle cx="12" cy="13" r="3.5"/><path d="M8 6l1.5-2.5h5L16 6"/></svg>
-          <p><strong>Drag and drop a pet photo</strong><br>or click to choose a file</p>
+          <p data-i18n="coach_drop"><strong>Drag and drop a pet photo</strong><br>or click to choose a file</p>
           <input type="file" id="coachFile" accept="image/*">
         </label>
         <img id="coachPreview" alt="Your uploaded pet photo preview">
         <div class="enhance-panel" id="enhancePanel">
-          <button class="btn" id="enhanceBtn" type="button">Enhance this photo</button>
+          <button class="btn" id="enhanceBtn" type="button" data-i18n="coach_enhance">Enhance this photo</button>
           <div class="enhance-compare" id="enhanceCompare" style="display:none">
-            <figure><img id="enhanceBefore" alt="Original photo"><figcaption id="enhanceBeforeCap">Original</figcaption></figure>
-            <figure><img id="enhanceAfter" alt="Enhanced photo"><figcaption id="enhanceAfterCap">Enhanced</figcaption></figure>
+            <figure><img id="enhanceBefore" alt="Original photo"><figcaption id="enhanceBeforeCap" data-i18n="coach_before">Original</figcaption></figure>
+            <figure><img id="enhanceAfter" alt="Enhanced photo"><figcaption id="enhanceAfterCap" data-i18n="coach_after">Enhanced</figcaption></figure>
           </div>
           <p class="enhance-delta" id="enhanceDelta" role="status"></p>
-          <p><a class="btn ghost" id="enhanceDownload" href="#" download="untilhome-enhanced.jpg" style="display:none">Download enhanced JPG</a></p>
-          <p class="enhance-note">Enhancement only — centre crop, exposure and contrast. No background swap, no retouching, the pet is unchanged. The original photo's hash stays in the ledger, so what was enhanced is always auditable.</p>
+          <p><a class="btn ghost" id="enhanceDownload" href="#" download="untilhome-enhanced.jpg" style="display:none" data-i18n="coach_download">Download enhanced JPG</a></p>
+          <p class="enhance-note" data-i18n="coach_note">Enhancement only — centre crop, exposure and contrast. No background swap, no retouching, the pet is unchanged. The original photo's hash stays in the ledger, so what was enhanced is always auditable.</p>
         </div>
       </div>
       <div class="coach-result" id="coachResult">
-        <div class="score-ring">—<small> / 100 photo score</small></div>
-        <p style="color:var(--muted);margin-top:10px">Your score and concrete fixes will appear here. A trained MobileNetV2 model (9,912 labelled photos, CV RMSE 18.9) scores appeal in your browser, plus resolution, brightness and sharpness checks.</p>
+        <div class="score-ring">—<small data-i18n="coach_score"> / 100 photo score</small></div>
+        <p style="color:var(--muted);margin-top:10px" data-i18n="coach_placeholder">Your score and concrete fixes will appear here. A trained MobileNetV2 model (9,912 labelled photos, CV RMSE 18.9) scores appeal in your browser, plus resolution, brightness and sharpness checks.</p>
       </div>
     </div>
   </div>
@@ -458,91 +488,124 @@ td .hash,td code{word-break:break-all}
 
 <section id="cost">
   <div class="wrap">
-    <span class="eyebrow">Budget deployment</span>
-    <h2>Costs less to run than<br>one sponsorship</h2>
-    <p class="lede">Shelters cannot afford pricey AI tools. UntilHome is a static site with client-side inference — there is almost nothing to pay for.</p>
+    <span class="eyebrow" data-i18n="cost_eyebrow">Budget deployment</span>
+    <h2 data-i18n="cost_h2">Costs less to run than<br>one sponsorship</h2>
+    <p class="lede" data-i18n="cost_lede">Shelters cannot afford pricey AI tools. UntilHome is a static site with client-side inference — there is almost nothing to pay for.</p>
     <div class="table-scroll"><table>
-      <thead><tr><th>Item</th><th>How</th><th class="num">Cost / 1,000 monthly users</th></tr></thead>
+      <thead><tr><th data-i18n="cost_th1">Item</th><th data-i18n="cost_th2">How</th><th class="num" data-i18n="cost_th3">Cost / 1,000 monthly users</th></tr></thead>
       <tbody>
-        <tr><td>Hosting</td><td>Static site on Cloudflare Pages free tier</td><td class="num">$0.00</td></tr>
-        <tr><td>Wait-risk inference</td><td>Compact model exported to the browser, no GPU server</td><td class="num">$0.00</td></tr>
-        <tr><td>Photo Coach</td><td>MobileNetV2 model runs on the rescuer's own device</td><td class="num">$0.00</td></tr>
-        <tr><td>Bandwidth and storage</td><td>Pet photos via CDN cache, about 50 MB total</td><td class="num">~$0.15</td></tr>
-        <tr><td>Payments</td><td>Sandbox in demo; production via payment provider percentage fee only</td><td class="num">$0.00 fixed</td></tr>
-        <tr class="total"><td>Total running cost</td><td></td><td class="num">&lt; $1.00</td></tr>
-        <tr><td><strong>Expected funds raised</strong></td><td>Just 20 sponsors × RM15 among 1,000 users</td><td class="num"><strong>RM300/mo (~$68)</strong></td></tr>
+        <tr><td data-i18n="cost_r0a">Hosting</td><td data-i18n="cost_r0b">Static site on Cloudflare Pages free tier</td><td class="num">$0.00</td></tr>
+        <tr><td data-i18n="cost_r1a">Wait-risk inference</td><td data-i18n="cost_r1b">Compact model exported to the browser, no GPU server</td><td class="num">$0.00</td></tr>
+        <tr><td data-i18n="cost_r2a">Photo Coach</td><td data-i18n="cost_r2b">MobileNetV2 model runs on the rescuer's own device</td><td class="num">$0.00</td></tr>
+        <tr><td data-i18n="cost_r3a">Bandwidth and storage</td><td data-i18n="cost_r3b">Pet photos via CDN cache, about 50 MB total</td><td class="num">~$0.15</td></tr>
+        <tr><td data-i18n="cost_r4a">Payments</td><td data-i18n="cost_r4b">Sandbox in demo; production via payment provider percentage fee only</td><td class="num" data-i18n="cost_fixed">$0.00 fixed</td></tr>
+        <tr class="total"><td data-i18n="cost_total">Total running cost</td><td></td><td class="num">&lt; $1.00</td></tr>
+        <tr><td data-i18n="cost_funds"><strong>Expected funds raised</strong></td><td data-i18n="cost_funds_how">Just 20 sponsors × RM15 among 1,000 users</td><td class="num"><strong data-i18n="cost_funds_amt">RM300/mo (~$68)</strong></td></tr>
       </tbody>
     </table></div>
-    <p class="lede" style="margin-top:26px">Every ringgit above a rounding error goes to animals, not servers. That is the whole point.</p>
+    <p class="lede" style="margin-top:26px" data-i18n="cost_close">Every ringgit above a rounding error goes to animals, not servers. That is the whole point.</p>
   </div>
 </section>
 
 <section id="impact">
   <div class="wrap">
-    <span class="eyebrow">Impact simulator</span>
-    <h2>Small numbers,<br>compounded monthly</h2>
-    <p class="lede">Drag the sliders. Because the running cost is nearly fixed, every additional sponsor goes almost entirely to animals — here is what that looks like at different scales.</p>
+    <span class="eyebrow" data-i18n="sim_eyebrow">Impact simulator</span>
+    <h2 data-i18n="sim_h2">Small numbers,<br>compounded monthly</h2>
+    <p class="lede" data-i18n="sim_lede">Drag the sliders. Because the running cost is nearly fixed, every additional sponsor goes almost entirely to animals — here is what that looks like at different scales.</p>
     <div class="sim-grid">
       <div class="sim-controls">
         <div class="sim-field">
-          <label for="simMau">Monthly active users <output id="simMauOut">1,000</output></label>
+          <label for="simMau"><span data-i18n="sim_mau">Monthly active users</span> <output id="simMauOut">1,000</output></label>
           <input type="range" id="simMau" min="2" max="5" step="0.01" value="3" aria-label="Monthly active users, logarithmic scale">
           <div class="sim-scale"><span>100</span><span>1,000</span><span>10,000</span><span>100,000</span></div>
         </div>
         <div class="sim-field">
-          <label for="simConv">Sponsor conversion <output id="simConvOut">2.0%</output></label>
+          <label for="simConv"><span data-i18n="sim_conv">Sponsor conversion</span> <output id="simConvOut">2.0%</output></label>
           <input type="range" id="simConv" min="0.5" max="5" step="0.1" value="2">
           <div class="sim-scale"><span>0.5%</span><span>5%</span></div>
         </div>
         <div class="sim-field">
-          <label for="simAmt">Average sponsorship (RM/month)
+          <label for="simAmt"><span data-i18n="sim_amt">Average sponsorship (RM/month)</span>
             <input type="number" id="simAmt" min="5" max="200" step="5" value="15">
           </label>
-          <div class="sim-scale"><span>Base plan RM15</span><span>RM5–200</span></div>
+          <div class="sim-scale"><span data-i18n="sim_base">Base plan RM15</span><span>RM5–200</span></div>
         </div>
       </div>
       <div class="sim-out" aria-live="polite">
         <div class="sim-card hero-card">
           <div class="sim-num" id="simMonthly">RM300</div>
-          <div class="sim-lbl">raised every month for rescuers</div>
+          <div class="sim-lbl" data-i18n="sim_out1">raised every month for rescuers</div>
         </div>
         <div class="sim-card">
           <div class="sim-num" id="simSponsors">20</div>
-          <div class="sim-lbl">active sponsors</div>
+          <div class="sim-lbl" data-i18n="sim_out2">active sponsors</div>
         </div>
         <div class="sim-card">
           <div class="sim-num" id="simPets">20</div>
-          <div class="sim-lbl">pets covered at RM15/pet/month</div>
+          <div class="sim-lbl" data-i18n="sim_out3">pets covered at RM15/pet/month</div>
         </div>
         <div class="sim-card">
           <div class="sim-num" id="simCostShare">1.7%</div>
-          <div class="sim-lbl">of funds consumed by a full year of running costs</div>
+          <div class="sim-lbl" data-i18n="sim_out4">of funds consumed by a full year of running costs</div>
         </div>
         <div class="sim-card">
           <div class="sim-num" id="simLeverage">RM58</div>
-          <div class="sim-lbl">raised for every RM1 of running cost</div>
+          <div class="sim-lbl" data-i18n="sim_out5">raised for every RM1 of running cost</div>
         </div>
       </div>
     </div>
-    <p class="sim-note"><strong>Assumptions, stated plainly:</strong> this is a sandbox estimate, not a promise. Annual running cost is held at RM62/year (one small server, ¥99/year ≈ $14/year; inference runs in the browser, payment fees excluded). Pets covered assumes RM15 of monthly support per pet. Real conversion, retention and costs would be measured after launch — the point is the shape of the curve: costs stay flat while sponsorships compound.</p>
+    <p class="sim-note" data-i18n="sim_note"><strong>Assumptions, stated plainly:</strong> this is a sandbox estimate, not a promise. Annual running cost is held at RM62/year (one small server, ¥99/year ≈ $14/year; inference runs in the browser, payment fees excluded). Pets covered assumes RM15 of monthly support per pet. Real conversion, retention and costs would be measured after launch — the point is the shape of the curve: costs stay flat while sponsorships compound.</p>
+  </div>
+</section>
+
+<section id="community">
+  <div class="wrap">
+    <span class="eyebrow" data-i18n="com_eyebrow">Community</span>
+    <h2 data-i18n="com_h2">The 7-day fostering challenge</h2>
+    <p class="lede" data-i18n="com_lede">Seven small actions, one waiting pet at a time. Meet a pet, share their story, try a sandbox sponsorship — and earn your badge. Progress is saved on this device; in this demo you can check in any time.</p>
+    <div class="challenge-head">
+      <div class="challenge-progress" aria-live="polite">
+        <div class="challenge-meta"><span id="challengeCount">0 of 7 days done</span><span id="challengePct">0%</span></div>
+        <div class="bar-track"><div class="bar-fill model" id="challengeBar"></div></div>
+      </div>
+      <span class="badge-chip" id="challengeBadge">Badge: not started yet</span>
+    </div>
+    <div class="challenge-grid" id="challengeGrid"></div>
+    <p class="note"><span data-i18n="com_note">Sandbox only: check-ins and sponsorships in this demo move no real money.</span> <button class="chip" id="challengeReset" type="button" data-i18n="com_reset">Reset challenge</button></p>
+
+    <div class="share-studio">
+      <canvas class="share-preview" id="shareCanvas" width="540" height="960" aria-label="Vertical share card preview"></canvas>
+      <div class="share-controls">
+        <span class="eyebrow" data-i18n="share_eyebrow">Share studio</span>
+        <h3 class="serif" style="font-size:2rem;margin-bottom:14px" data-i18n="share_h3">Make a 9:16 story card</h3>
+        <p style="color:var(--muted);margin-bottom:22px" data-i18n="share_p">Pick a waiting pet and export a vertical card for Stories, Reels or TikTok — a still PNG, or a 3-second animated WebM where your browser supports recording.</p>
+        <label for="sharePet" data-i18n="share_pet">Pet</label>
+        <select id="sharePet"></select>
+        <div class="share-actions">
+          <button class="btn" id="sharePngBtn" type="button" data-i18n="share_png">Download PNG (1080×1920)</button>
+          <button class="btn btn-ghost" id="shareVideoBtn" type="button" data-i18n="share_video">Download 3-second video (WebM)</button>
+        </div>
+        <p class="share-status" id="shareStatus" role="status"></p>
+      </div>
+    </div>
   </div>
 </section>
 
 <section id="ledger">
   <div class="wrap">
-    <span class="eyebrow">Proof of care</span>
-    <h2>A ledger anyone can verify</h2>
-    <p class="lede">No crypto, no tokens — we borrow one idea from blockchains: verifiability. Every sponsorship, payout and photo update is SHA-256 hash-chained to the record before it. Change any amount and the chain breaks, in public. In production the daily Merkle root is anchored to a public chain for a few cents, so even we cannot rewrite history.</p>
+    <span class="eyebrow" data-i18n="led_eyebrow">Proof of care</span>
+    <h2 data-i18n="led_h2">A ledger anyone can verify</h2>
+    <p class="lede" data-i18n="led_lede">No crypto, no tokens — we borrow one idea from blockchains: verifiability. Every sponsorship, payout and photo update is SHA-256 hash-chained to the record before it. Change any amount and the chain breaks, in public. In production the daily Merkle root is anchored to a public chain for a few cents, so even we cannot rewrite history.</p>
     <div class="table-scroll"><table>
-      <thead><tr><th>Date</th><th>Sponsor</th><th>Pet</th><th>Wait-risk</th><th class="num">Amount</th><th>Status</th><th>Record hash</th></tr></thead>
+      <thead><tr><th data-i18n="led_th1">Date</th><th data-i18n="led_th2">Sponsor</th><th data-i18n="led_th3">Pet</th><th data-i18n="led_th4">Wait-risk</th><th class="num" data-i18n="led_th5">Amount</th><th data-i18n="led_th6">Status</th><th data-i18n="led_th7">Record hash</th></tr></thead>
       <tbody id="ledgerBody"></tbody>
     </table></div>
     <div class="ledger-actions">
-      <button class="btn" id="verifyBtn" type="button">Verify the chain</button>
-      <button class="btn ghost" id="tamperBtn" type="button">Try tampering with a record</button>
+      <button class="btn" id="verifyBtn" type="button" data-i18n="led_verify">Verify the chain</button>
+      <button class="btn ghost" id="tamperBtn" type="button" data-i18n="led_tamper">Try tampering with a record</button>
       <p class="ledger-result" id="ledgerResult" role="status"></p>
     </div>
-    <p class="note">Photo updates are hashed too: the same photo submitted by two different rescuers is flagged instantly — stolen-photo fundraising cannot pass. Verification runs entirely in your browser; it costs us nothing per check.</p>
+    <p class="note" data-i18n="led_note">Photo updates are hashed too: the same photo submitted by two different rescuers is flagged instantly — stolen-photo fundraising cannot pass. Verification runs entirely in your browser; it costs us nothing per check.</p>
   </div>
 </section>
 
@@ -561,6 +624,181 @@ td .hash,td code{word-break:break-all}
 </div>
 
 <script>
+/* i18n: EN (default, captured from markup) / Bahasa Melayu core sections.
+   Static copy via data-i18n + dictionary; dynamic renderers use uhT(). */
+(function(){
+  "use strict";
+  var MS = {
+  "nav_how": "Cara ia berfungsi",
+  "nav_pets": "Haiwan menunggu",
+  "nav_journey": "Perjalanan",
+  "nav_model": "Model",
+  "nav_coach": "Photo Coach",
+  "nav_cost": "Kos operasi",
+  "nav_impact": "Impak",
+  "nav_community": "Komuniti",
+  "nav_ledger": "Lejar",
+  "hero_eyebrow": "Prototaip hackathon AI Fur Good",
+  "hero_h1": "Asuh haiwan perlindungan dari jauh — <em>sehingga ia pulang ke rumahnya.</em>",
+  "hero_sub": "Sesetengah haiwan perlindungan diadopsi dalam beberapa hari. Yang lain menunggu berbulan-bulan — lebih tua, baka campuran, pemalu, atau sekadar gambarnya kurang menarik. UntilHome meramal haiwan mana yang akan menunggu paling lama, memadankan anda dengan seekor untuk diasuh dari jauh pada RM15 sebulan, dan menghantar perjalanan hidupnya kepada anda — foto, kesihatan, pencapaian — sehingga hari ia diadopsi.",
+  "hero_cta": "Kenali haiwan yang menunggu paling lama",
+  "hero_chip": "Bb Girl · risiko menunggu 93%",
+  "stat1": "daripada haiwan yang ditandakan model kami sebagai risiko menunggu tertinggi menunggu 31+ hari — berbanding 50% secara purata",
+  "stat2": "kos operasi bagi setiap 1,000 pengguna bulanan. Hos statik, inferens dalam pelayar anda",
+  "per_mo": "/bln",
+  "stat3": "satu tajaan mikro menampung makanan haiwan yang menunggu sementara ia mencari rumah",
+  "pets_eyebrow": "Yang menunggu paling lama dahulu",
+  "pets_h2": "Haiwan yang model kami kata<br>paling memerlukan anda",
+  "pets_lede": "Disusun mengikut risiko menunggu yang diramal. Profil sejarah sebenar PetFinder.my, dinilai oleh model.",
+  "filter_all": "Semua haiwan",
+  "filter_dog": "Anjing",
+  "filter_cat": "Kucing",
+  "j_eyebrow": "Perjalanan asuhan anda",
+  "j_h2": "Bukan derma.<br>Satu hubungan yang ada penghujungnya.",
+  "j_lede": "Anda mengasuh seekor haiwan dari jauh pada RM15 sebulan dan mengikuti perjalanannya — foto, kesihatan, pencapaian — sehingga hari ia diadopsi. Kemudian tajaan anda berpindah kepada haiwan seterusnya dalam giliran: tiada pendaftaran baharu, tiada bulan kosong.",
+  "j0_when": "Bulan 0 · Anda bermula",
+  "j0_h3": "Kenali Bb Girl",
+  "j0_p": "Risiko menunggu 93% — model meletakkannya di hadapan giliran. RM15/bulan anda menampung makanan dan penjagaan sementara ia menunggu.",
+  "j1_when": "Bulan 1 · Kemas kini foto",
+  "j1_h3": "Kemas kini pertama tiba",
+  "j1_p": "Foto baharu daripada penyelamatnya, diambil dengan panduan Photo Coach — lebih cerah, lebih dekat, mata memandang kamera. Anda nampak dengan jelas siapa yang wang anda beri makan.",
+  "j2_when": "Bulan 2 · Pemeriksaan kesihatan",
+  "j2_h3": "Divaksin &amp; diperiksa",
+  "j2_p": "Status kesihatan disahkan dan diterbitkan dalam lejar. Setiap ringgit dirantai dengan hash — anda boleh menyemak rekodnya sendiri, di bawah.",
+  "j3_when": "Bulan 3 · Pencapaian",
+  "j3_h3": "Terlatih bertali, mesra orang",
+  "j3_p": "Pencapaian menjadikan haiwan lebih mudah diadopsi. Senarainya diperbaharui, skor risiko menunggunya menurun, dan pertanyaan mula masuk.",
+  "j4_when": "Bulan 4 · Diadopsi",
+  "j4_h3": "Bb Girl sudah pulang ke rumah.",
+  "j4_p": "Kemas kini yang anda tunggu: sebuah keluarga, sebuah sofa, nama di pintu. Perjalanan asuhan anda berakhir sebagaimana sepatutnya.",
+  "j5_when": "Pindah tajaan · RM15 yang sama",
+  "j5_h3": "Seterusnya: Boy Boy",
+  "j5_p": "Tajaan anda berpindah secara automatik kepada haiwan seterusnya yang menunggu paling lama — Boy Boy, risiko menunggu 91%. Tiada pendaftaran baharu, tiada bulan kosong, tiada haiwan yang terbiar tanpa dana.",
+  "j_note_b": "Garis masa demo",
+  "j_note": "menggunakan profil sejarah sebenar; dalam produksi setiap langkah ialah kemas kini yang dihantar penyelamat.",
+  "coach_eyebrow": "Untuk penyelamat",
+  "coach_h2": "Photo Coach: baiki foto,<br>pendekkan penantian",
+  "coach_lede": "Foto pertama yang lebih baik bermakna lebih banyak klik, adopsi lebih pantas, kurang tajaan diperlukan. Letakkan foto haiwan dan dapatkan maklum balas serta-merta pada peranti — tiada apa-apa dimuat naik.",
+  "coach_drop": "<strong>Seret dan lepaskan foto haiwan</strong><br>atau klik untuk memilih fail",
+  "coach_enhance": "Tingkatkan foto ini",
+  "coach_before": "Asal",
+  "coach_after": "Ditingkatkan",
+  "coach_download": "Muat turun JPG yang ditingkatkan",
+  "coach_note": "Peningkatan sahaja — potongan tengah, pendedahan dan kontras. Tiada pertukaran latar belakang, tiada suntingan rupa, haiwan tidak berubah. Hash foto asal kekal dalam lejar, jadi apa yang ditingkatkan sentiasa boleh diaudit.",
+  "coach_score": " / 100 skor foto",
+  "coach_placeholder": "Skor dan cadangan pembetulan konkrit anda akan muncul di sini. Model MobileNetV2 terlatih (9,912 foto berlabel, CV RMSE 18.9) menilai daya tarikan dalam pelayar anda, ditambah semakan resolusi, kecerahan dan ketajaman.",
+  "cost_eyebrow": "Pelaksanaan kos rendah",
+  "cost_h2": "Kos operasinya kurang daripada<br>satu tajaan",
+  "cost_lede": "Tempat perlindungan tidak mampu membayar alat AI yang mahal. UntilHome ialah laman statik dengan inferens sebelah klien — hampir tiada apa-apa untuk dibayar.",
+  "cost_th1": "Perkara",
+  "cost_th2": "Cara",
+  "cost_th3": "Kos / 1,000 pengguna bulanan",
+  "cost_r0a": "Hos",
+  "cost_r0b": "Laman statik di peringkat percuma Cloudflare Pages",
+  "cost_r1a": "Inferens risiko menunggu",
+  "cost_r1b": "Model padat dieksport ke pelayar, tiada pelayan GPU",
+  "cost_r2a": "Photo Coach",
+  "cost_r2b": "Model MobileNetV2 berjalan pada peranti penyelamat sendiri",
+  "cost_r3a": "Lebar jalur dan storan",
+  "cost_r3b": "Foto haiwan melalui cache CDN, kira-kira 50 MB kesemuanya",
+  "cost_r4a": "Pembayaran",
+  "cost_r4b": "Sandbox dalam demo; produksi melalui yuran peratusan penyedia pembayaran sahaja",
+  "cost_fixed": "$0.00 tetap",
+  "cost_total": "Jumlah kos operasi",
+  "cost_funds": "<strong>Dana dijangka dikutip</strong>",
+  "cost_funds_how": "Hanya 20 penaja × RM15 dalam kalangan 1,000 pengguna",
+  "cost_funds_amt": "RM300/bln (~$68)",
+  "cost_close": "Setiap ringgit melebihi ralat pembundaran pergi kepada haiwan, bukan pelayan. Itulah tujuannya.",
+  "sim_eyebrow": "Simulator impak",
+  "sim_h2": "Angka kecil,<br>berganda setiap bulan",
+  "sim_lede": "Seret peluncur. Oleh kerana kos operasi hampir tetap, setiap penaja tambahan hampir keseluruhannya pergi kepada haiwan — beginilah rupanya pada skala berbeza.",
+  "sim_mau": "Pengguna aktif bulanan",
+  "sim_conv": "Penukaran penaja",
+  "sim_amt": "Purata tajaan (RM/bulan)",
+  "sim_base": "Pelan asas RM15",
+  "sim_out1": "dikutip setiap bulan untuk penyelamat",
+  "sim_out2": "penaja aktif",
+  "sim_out3": "haiwan ditampung pada RM15/haiwan/bulan",
+  "sim_out4": "daripada dana digunakan oleh kos operasi setahun penuh",
+  "sim_out5": "dikutip bagi setiap RM1 kos operasi",
+  "sim_note": "<strong>Andaian, dinyatakan dengan jelas:</strong> ini anggaran sandbox, bukan janji. Kos operasi tahunan dikekalkan pada RM62/tahun (satu pelayan kecil, ¥99/tahun ≈ $14/tahun; inferens berjalan dalam pelayar, yuran pembayaran tidak termasuk). Haiwan ditampung mengandaikan sokongan RM15 sebulan bagi setiap haiwan. Penukaran, pengekalan dan kos sebenar akan diukur selepas pelancaran — tujuannya ialah bentuk lengkungnya: kos kekal rata sementara tajaan berganda.",
+  "com_eyebrow": "Komuniti",
+  "com_h2": "Cabaran asuhan 7 hari",
+  "com_lede": "Tujuh tindakan kecil, seekor haiwan menunggu pada satu masa. Kenali haiwan, kongsi kisahnya, cuba tajaan sandbox — dan peroleh lencana anda. Kemajuan disimpan pada peranti ini; dalam demo ini anda boleh menandakan selesai bila-bila masa.",
+  "com_note": "Sandbox sahaja: tanda selesai dan tajaan dalam demo ini tidak menggerakkan wang sebenar.",
+  "com_reset": "Set semula cabaran",
+  "share_eyebrow": "Studio kongsi",
+  "share_h3": "Buat kad cerita 9:16",
+  "share_p": "Pilih haiwan yang menunggu dan eksport kad menegak untuk Stories, Reels atau TikTok — PNG pegun, atau WebM beranimasi 3 saat jika pelayar anda menyokong rakaman.",
+  "share_pet": "Haiwan",
+  "share_png": "Muat turun PNG (1080×1920)",
+  "share_video": "Muat turun video 3 saat (WebM)",
+  "led_eyebrow": "Bukti penjagaan",
+  "led_h2": "Lejar yang sesiapa boleh sahkan",
+  "led_lede": "Tiada kripto, tiada token — kami meminjam satu idea daripada blockchain: kebolehsahan. Setiap tajaan, pembayaran dan kemas kini foto dirantai dengan hash SHA-256 kepada rekod sebelumnya. Ubah sebarang amaun dan rantainya putus, secara terbuka. Dalam produksi, akar Merkle harian disauhkan pada rantaian awam dengan kos beberapa sen, jadi kami sendiri pun tidak boleh menulis semula sejarah.",
+  "led_th1": "Tarikh",
+  "led_th2": "Penaja",
+  "led_th3": "Haiwan",
+  "led_th4": "Risiko menunggu",
+  "led_th5": "Amaun",
+  "led_th6": "Status",
+  "led_th7": "Hash rekod",
+  "led_verify": "Sahkan rantaian",
+  "led_tamper": "Cuba ubah satu rekod",
+  "led_note": "Foto kemas kini juga di-hash: foto yang sama dihantar oleh dua penyelamat berbeza ditandakan serta-merta — pengumpulan dana dengan foto curi tidak boleh lepas. Pengesahan berjalan sepenuhnya dalam pelayar anda; kosnya sifar bagi setiap semakan.",
+  "wait_risk": "Risiko menunggu",
+  "pet_vaccinated": "Divaksin",
+  "pet_not_vaccinated": "Belum divaksin",
+  "pet_sterilised": "Dimandulkan",
+  "pet_not_sterilised": "Belum dimandulkan",
+  "pet_photos": "foto",
+  "pet_fee": "Yuran adopsi",
+  "pet_sponsor_btn": "Taja RM15/bln",
+  "led_status": "Diperuntukkan kepada penyelamat"
+};
+  var EN_DYN = {
+  "per_mo": "/mo",
+  "wait_risk": "Wait-risk",
+  "pet_vaccinated": "Vaccinated",
+  "pet_not_vaccinated": "Not vaccinated",
+  "pet_sterilised": "Sterilised",
+  "pet_not_sterilised": "Not sterilised",
+  "pet_photos": "photos",
+  "pet_fee": "Adoption fee",
+  "pet_sponsor_btn": "Sponsor RM15/mo",
+  "led_status": "Allocated to rescuer"
+};
+  var KEY = "untilhome_lang";
+  var els = Array.prototype.slice.call(document.querySelectorAll("[data-i18n]"));
+  els.forEach(function(el){ el.setAttribute("data-i18n-en", el.innerHTML); });
+  function stored(){ try{ return localStorage.getItem(KEY); }catch(e){ return null; } }
+  window.UH_LANG = stored() === "ms" ? "ms" : "en";
+  window.uhT = function(key){
+    if(window.UH_LANG === "ms" && MS[key] != null) return MS[key];
+    return EN_DYN[key] != null ? EN_DYN[key] : key;
+  };
+  function apply(){
+    els.forEach(function(el){
+      var k = el.getAttribute("data-i18n");
+      el.innerHTML = (window.UH_LANG === "ms" && MS[k] != null)
+        ? MS[k] : el.getAttribute("data-i18n-en");
+    });
+    document.documentElement.lang = window.UH_LANG === "ms" ? "ms" : "en";
+    var btn = document.getElementById("langToggle");
+    if(btn) btn.textContent = window.UH_LANG === "ms" ? "EN" : "BM";
+  }
+  apply();
+  var btn = document.getElementById("langToggle");
+  if(btn) btn.addEventListener("click", function(){
+    window.UH_LANG = window.UH_LANG === "ms" ? "en" : "ms";
+    try{ localStorage.setItem(KEY, window.UH_LANG); }catch(e){}
+    apply();
+    document.dispatchEvent(new CustomEvent("untilhome:lang"));
+  });
+})();
+</script>
+
+<script>
 
 "use strict";
 var pets = [], currentFilter = "All", currentPet = null, currentAmount = 15;
@@ -568,30 +806,36 @@ var pets = [], currentFilter = "All", currentPet = null, currentAmount = 15;
 function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){
   return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
 function ageLabel(mo){
-  if(mo >= 120) return "Senior (10+ years)";
-  if(mo < 12) return mo + (mo===1 ? " month" : " months") + " old";
+  var ms = window.UH_LANG === "ms";
+  if(mo >= 120) return ms ? "Senior (10+ tahun)" : "Senior (10+ years)";
+  if(mo < 12) return mo + (ms ? " bulan" : (mo===1 ? " month" : " months") + " old");
   var y = Math.round(mo/12*10)/10;
-  return (y % 1 === 0 ? y.toFixed(0) : y) + (y===1 ? " year" : " years") + " old";
+  return (y % 1 === 0 ? y.toFixed(0) : y) + (ms ? " tahun" : (y===1 ? " year" : " years") + " old");
+}
+function speciesLabel(v){
+  if(window.UH_LANG !== "ms") return v;
+  return {"Dog":"Anjing","Cat":"Kucing","Male":"Jantan","Female":"Betina"}[v] || v;
 }
 function riskClass(r){ return r >= 0.88 ? "risk-hi" : (r >= 0.82 ? "risk-md" : "risk-lo"); }
+document.addEventListener("untilhome:lang", function(){ renderPets(); paintLedger(); });
 
 function renderPets(){
   var grid = document.getElementById("petGrid");
   var list = pets.filter(function(p){ return currentFilter==="All" || p.species===currentFilter; });
   grid.innerHTML = list.map(function(p){
     var badges = "";
-    badges += p.vaccinated ? '<span class="badge">Vaccinated</span>' : '<span class="badge warn">Not vaccinated</span>';
-    badges += p.sterilized ? '<span class="badge">Sterilised</span>' : '<span class="badge warn">Not sterilised</span>';
-    badges += '<span class="badge">' + p.photos + ' photos</span>';
-    if(p.fee_rm > 0) badges += '<span class="badge">Adoption fee RM' + p.fee_rm + '</span>';
+    badges += p.vaccinated ? '<span class="badge">' + uhT("pet_vaccinated") + '</span>' : '<span class="badge warn">' + uhT("pet_not_vaccinated") + '</span>';
+    badges += p.sterilized ? '<span class="badge">' + uhT("pet_sterilised") + '</span>' : '<span class="badge warn">' + uhT("pet_not_sterilised") + '</span>';
+    badges += '<span class="badge">' + p.photos + ' ' + uhT("pet_photos") + '</span>';
+    if(p.fee_rm > 0) badges += '<span class="badge">' + uhT("pet_fee") + ' RM' + p.fee_rm + '</span>';
     return '<article class="pet">'
       + '<div class="photo"><img src="' + esc(p.photo) + '" alt="Photo of ' + esc(p.name) + '" loading="lazy">'
-      + '<span class="risk-badge ' + riskClass(p.risk) + '">Wait-risk ' + Math.round(p.risk*100) + '%</span></div>'
+      + '<span class="risk-badge ' + riskClass(p.risk) + '">' + uhT("wait_risk") + ' ' + Math.round(p.risk*100) + '%</span></div>'
       + '<div class="body"><h3>' + esc(p.name) + '</h3>'
-      + '<div class="meta">' + esc(p.species) + ' · ' + esc(p.breed) + ' · ' + esc(p.gender) + ' · ' + ageLabel(p.age_mo) + '</div>'
+      + '<div class="meta">' + esc(speciesLabel(p.species)) + ' · ' + esc(p.breed) + ' · ' + esc(speciesLabel(p.gender)) + ' · ' + ageLabel(p.age_mo) + '</div>'
       + '<div class="badges">' + badges + '</div>'
       + '<p class="desc">' + esc(p.desc) + '</p>'
-      + '<div class="foot"><button class="btn sponsor" data-sponsor="' + esc(p.id) + '">Sponsor RM15/mo</button></div>'
+      + '<div class="foot"><button class="btn sponsor" data-sponsor="' + esc(p.id) + '">' + uhT("pet_sponsor_btn") + '</button></div>'
       + '</div></article>';
   }).join("");
   Array.prototype.forEach.call(grid.querySelectorAll("[data-sponsor]"), function(btn){
@@ -629,7 +873,7 @@ function paintLedger(){
   document.getElementById("ledgerBody").innerHTML = ledgerEntries.map(function(e,i){
     return "<tr data-row=\""+i+"\"><td>"+e.date+"</td><td>"+esc(e.sponsor)+"</td><td><strong>"+esc(e.pet)+"</strong> ("+esc(e.species)+")</td>"
       + '<td><span class="pill">'+e.risk+'%</span></td>'
-      + '<td class="num">RM'+e.amount+'/mo</td><td>'+e.status+'</td>'
+      + '<td class="num">RM'+e.amount+uhT("per_mo")+'</td><td>'+(e.status==="Allocated to rescuer" ? uhT("led_status") : esc(e.status))+'</td>'
       + '<td class="hash" title="'+e.hash+'">'+(e.hash?e.hash.slice(0,10)+"…":"…")+"</td></tr>";
   }).join("");
 }
@@ -1238,5 +1482,238 @@ tr.tampered{background:rgba(179,38,30,.10)}
 })();
 </script>
 
+<script>
+(function(){
+  "use strict";
+  var grid=document.getElementById("challengeGrid");
+  if(!grid) return;
+  var KEY="untilhome_challenge_v1";
+  var tasks=[
+    {title:"Meet a waiting pet",title_ms:"Kenali haiwan yang menunggu",action:"Read today's pet profile and say their name out loud. Names beat numbers.",action_ms:"Baca profil haiwan hari ini dan sebut namanya dengan kuat. Nama lebih bermakna daripada nombor.",link:"#pets",cta:"Meet the pets",cta_ms:"Kenali haiwannya"},
+    {title:"Share one story",title_ms:"Kongsi satu kisah",action:"Make a 9:16 share card below and send it to one friend.",action_ms:"Buat kad kongsi 9:16 di bawah dan hantar kepada seorang rakan.",link:"#community",cta:"Make a card",cta_ms:"Buat kad"},
+    {title:"Try a sandbox sponsorship",title_ms:"Cuba tajaan sandbox",action:"Sponsor today's pet for RM15 in the sandbox. No real money moves.",action_ms:"Taja haiwan hari ini sebanyak RM15 dalam sandbox. Tiada wang sebenar bergerak.",link:"#pets",cta:"Sponsor (sandbox)",cta_ms:"Taja (sandbox)"},
+    {title:"Coach a photo",title_ms:"Latih satu foto",action:"Run a pet photo through Photo Coach and try Enhance.",action_ms:"Jalankan foto haiwan melalui Photo Coach dan cuba fungsi Enhance.",link:"#coach",cta:"Open Photo Coach",cta_ms:"Buka Photo Coach"},
+    {title:"Meet the longest wait",title_ms:"Kenali penantian terlama",action:"Look at the highest wait-risk pet and learn why they are still waiting.",action_ms:"Lihat haiwan berisiko menunggu tertinggi dan fahami mengapa ia masih menunggu.",link:"#pets",cta:"See wait-risk",cta_ms:"Lihat risiko menunggu"},
+    {title:"Share the journey",title_ms:"Kongsi perjalanan",action:"Post the fostering journey — Month 0 to adopted to rollover.",action_ms:"Siarkan perjalanan asuhan — Bulan 0 hingga diadopsi hingga pindah tajaan.",link:"#journey",cta:"See the journey",cta_ms:"Lihat perjalanan"},
+    {title:"Stay until home",title_ms:"Kekal sehingga pulang",action:"Pledge to follow one pet until adoption day, then roll to the next.",action_ms:"Berjanji untuk mengikuti seekor haiwan sehingga hari adopsi, kemudian berpindah kepada yang seterusnya.",link:"#ledger",cta:"Verify the ledger",cta_ms:"Sahkan lejar"}
+  ];
+  var fallbackPets=[
+    {id:"5bd541f6f",name:"Bb Girl",risk:0.931,photo:"img/5bd541f6f.jpg",species:"Dog"},
+    {id:"7b5bee232",name:"Boy Boy",risk:0.911,photo:"img/7b5bee232.jpg",species:"Dog"},
+    {id:"802a18435",name:"Grumpy",risk:0.896,photo:"img/802a18435.jpg",species:"Dog"},
+    {id:"53923463d",name:"Kitkat",risk:0.84,photo:"img/53923463d.jpg",species:"Cat"}
+  ];
+  var sharePets=fallbackPets.slice();
+  function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){
+    return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
+  function loadState(){
+    try{
+      var s=JSON.parse(localStorage.getItem(KEY)||"null");
+      if(s&&Array.isArray(s.done)&&s.done.length===7) return s;
+    }catch(e){}
+    return {done:[false,false,false,false,false,false,false],started:null};
+  }
+  var state=loadState();
+  function saveState(){ try{localStorage.setItem(KEY,JSON.stringify(state));}catch(e){} }
+  function badgeFor(n){
+    var ms=window.UH_LANG==="ms";
+    if(n>=7) return ms?"Juara UntilHome":"UntilHome Champion";
+    if(n>=5) return ms?"Pencerita":"Storyteller";
+    if(n>=3) return ms?"Rakan Asuhan":"Foster Friend";
+    if(n>=1) return ms?"Tapak Pertama":"First Paw";
+    return ms?"belum bermula":"not started yet";
+  }
+  function renderChallenge(){
+    var ms=window.UH_LANG==="ms";
+    grid.innerHTML=tasks.map(function(t,i){
+      var pet=sharePets[i%sharePets.length];
+      var done=!!state.done[i];
+      return '<article class="day-card'+(done?" done":"")+'">'
+        +'<div class="day-n">'+(ms?"Hari ":"Day ")+(i+1)+(done?(ms?" · selesai":" · done"):"")+'</div>'
+        +'<h3>'+esc(ms?t.title_ms:t.title)+'</h3>'
+        +'<p><span class="day-pet">'+esc(pet.name)+'</span> · '+(ms?"risiko menunggu ":"wait-risk ")+Math.round((pet.risk||0)*100)+'%<br>'+esc(ms?t.action_ms:t.action)+'</p>'
+        +'<a class="btn btn-ghost" href="'+t.link+'">'+esc(ms?t.cta_ms:t.cta)+'</a>'
+        +'<button class="btn check-btn" type="button" data-day="'+i+'" aria-pressed="'+done+'">'
+        +(done?(ms?"Sudah ditandakan ✓":"Checked in ✓"):(ms?"Tandakan selesai":"Check in"))+'</button></article>';
+    }).join("");
+    Array.prototype.forEach.call(grid.querySelectorAll("[data-day]"),function(btn){
+      btn.addEventListener("click",function(){
+        var i=parseInt(btn.getAttribute("data-day"),10);
+        state.done[i]=!state.done[i];
+        if(!state.started) state.started=new Date().toISOString().slice(0,10);
+        saveState(); renderChallenge();
+      });
+    });
+    var n=state.done.filter(Boolean).length;
+    document.getElementById("challengeCount").textContent=ms?(n+" daripada 7 hari selesai"):(n+" of 7 days done");
+    document.getElementById("challengePct").textContent=Math.round(n/7*100)+"%";
+    document.getElementById("challengeBar").style.width=(n/7*100)+"%";
+    document.getElementById("challengeBadge").textContent=(ms?"Lencana: ":"Badge: ")+badgeFor(n);
+  }
+  document.addEventListener("untilhome:lang",renderChallenge);
+  document.getElementById("challengeReset").addEventListener("click",function(){
+    state={done:[false,false,false,false,false,false,false],started:null};
+    saveState(); renderChallenge();
+  });
+
+  /* ----- share studio ----- */
+  var select=document.getElementById("sharePet"),
+      canvas=document.getElementById("shareCanvas"),
+      status=document.getElementById("shareStatus"),
+      petImages={};
+  function currentSharePet(){
+    var id=select.value;
+    for(var i=0;i<sharePets.length;i++) if(sharePets[i].id===id) return sharePets[i];
+    return sharePets[0];
+  }
+  function loadPetImage(pet,cb){
+    if(petImages[pet.id]){ cb(petImages[pet.id]); return; }
+    var img=new Image();
+    img.onload=function(){ petImages[pet.id]=img; cb(img); };
+    img.onerror=function(){ petImages[pet.id]=null; cb(null); };
+    img.src=pet.photo;
+  }
+  function roundRect(ctx,x,y,w,h,r){
+    ctx.beginPath();
+    ctx.moveTo(x+r,y); ctx.arcTo(x+w,y,x+w,y+h,r); ctx.arcTo(x+w,y+h,x,y+h,r);
+    ctx.arcTo(x,y+h,x,y,r); ctx.arcTo(x,y,x+w,y,r); ctx.closePath();
+  }
+  function drawCard(ctx,W,H,pet,img,t){
+    var u=W/1080; /* design unit */
+    ctx.fillStyle="#e6dbc7"; ctx.fillRect(0,0,W,H);
+    ctx.fillStyle="#062b8a"; ctx.fillRect(0,0,W,210*u);
+    ctx.fillStyle="#e6dbc7"; ctx.textAlign="center";
+    ctx.font="600 "+(92*u)+"px Besley, Georgia, serif";
+    ctx.fillText("UntilHome",W/2,132*u);
+    ctx.font="600 "+(36*u)+"px 'Albert Sans', sans-serif";
+    ctx.fillText("FOSTER FROM AFAR",W/2,182*u);
+    /* sticker photo, gentle bob for video */
+    var bob=Math.sin(t*Math.PI*2)*10*u;
+    var pw=820*u, ph=820*u, px=(W-pw)/2, py=300*u+bob;
+    ctx.save();
+    ctx.translate(W/2,py+ph/2); ctx.rotate(-0.02+Math.sin(t*Math.PI*2)*0.008);
+    ctx.translate(-W/2,-(py+ph/2));
+    ctx.fillStyle="#ffffff"; roundRect(ctx,px-26*u,py-26*u,pw+52*u,ph+52*u,44*u); ctx.fill();
+    if(img){
+      ctx.save(); roundRect(ctx,px,py,pw,ph,30*u); ctx.clip();
+      var scale=Math.max(pw/img.width,ph/img.height);
+      ctx.drawImage(img,px+(pw-img.width*scale)/2,py+(ph-img.height*scale)/2,
+        img.width*scale,img.height*scale);
+      ctx.restore();
+    }else{
+      ctx.fillStyle="#ddd0b9"; roundRect(ctx,px,py,pw,ph,30*u); ctx.fill();
+      ctx.fillStyle="#062b8a"; ctx.font="600 "+(54*u)+"px 'Albert Sans', sans-serif";
+      ctx.fillText(pet.name,W/2,py+ph/2);
+    }
+    ctx.restore();
+    /* wait-risk chip */
+    var chip="Wait-risk "+Math.round((pet.risk||0)*100)+"%";
+    ctx.font="700 "+(46*u)+"px 'Albert Sans', sans-serif";
+    var cw=ctx.measureText(chip).width+72*u;
+    ctx.fillStyle="#062b8a"; roundRect(ctx,(W-cw)/2,1160*u,cw,86*u,43*u); ctx.fill();
+    ctx.fillStyle="#e6dbc7"; ctx.fillText(chip,W/2,1218*u);
+    ctx.fillStyle="#062b8a";
+    ctx.font="600 "+(104*u)+"px Besley, Georgia, serif";
+    ctx.fillText("I'm waiting.",W/2,1380*u);
+    ctx.font="500 "+(58*u)+"px 'Albert Sans', sans-serif";
+    ctx.fillStyle="#3253a4";
+    ctx.fillText(pet.name+" · RM15/month until home",W/2,1468*u);
+    /* QR placeholder (clearly labelled, not scannable in demo) */
+    var q=210*u, qx=(W-q)/2, qy=1540*u;
+    ctx.fillStyle="#ffffff"; roundRect(ctx,qx-16*u,qy-16*u,q+32*u,q+32*u,24*u); ctx.fill();
+    ctx.strokeStyle="#062b8a"; ctx.lineWidth=5*u; roundRect(ctx,qx-16*u,qy-16*u,q+32*u,q+32*u,24*u); ctx.stroke();
+    ctx.fillStyle="#062b8a";
+    var seed=0; for(var i=0;i<pet.id.length;i++) seed+=pet.id.charCodeAt(i)*(i+3);
+    var cell=q/9;
+    for(var r=0;r<9;r++)for(var c=0;c<9;c++){
+      if(((seed>>(r+c)%13)&1)||(r<3&&c<3)||(r<3&&c>5)||(r>5&&c<3))
+        ctx.fillRect(qx+c*cell+3*u,qy+r*cell+3*u,cell-6*u,cell-6*u);
+    }
+    ctx.font="600 "+(34*u)+"px 'Albert Sans', sans-serif"; ctx.fillStyle="#3253a4";
+    ctx.fillText("QR placeholder · demo",W/2,qy+q+62*u);
+    ctx.font="700 "+(44*u)+"px 'Albert Sans', sans-serif"; ctx.fillStyle="#062b8a";
+    ctx.fillText("untilhome.floweropen.cloud",W/2,1888*u);
+  }
+  function renderPreview(){
+    var pet=currentSharePet(); if(!pet) return;
+    loadPetImage(pet,function(img){
+      drawCard(canvas.getContext("2d"),canvas.width,canvas.height,pet,img,0.25);
+    });
+  }
+  function fillSelect(){
+    select.innerHTML=sharePets.map(function(p){
+      return '<option value="'+esc(p.id)+'">'+esc(p.name)+' · wait-risk '
+        +Math.round((p.risk||0)*100)+'%</option>';
+    }).join("");
+    renderPreview();
+  }
+  select.addEventListener("change",renderPreview);
+  function download(blob,name){
+    var a=document.createElement("a");
+    a.href=URL.createObjectURL(blob); a.download=name;
+    document.body.appendChild(a); a.click();
+    setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); },4000);
+  }
+  document.getElementById("sharePngBtn").addEventListener("click",function(){
+    var pet=currentSharePet();
+    loadPetImage(pet,function(img){
+      var cv=document.createElement("canvas"); cv.width=1080; cv.height=1920;
+      drawCard(cv.getContext("2d"),1080,1920,pet,img,0.25);
+      if(cv.toBlob){
+        cv.toBlob(function(blob){
+          if(blob){ download(blob,"untilhome-"+pet.name.replace(/\s+/g,"-").toLowerCase()+"-story.png");
+            status.textContent="PNG downloaded — post it to your story."; }
+          else status.textContent="PNG export failed in this browser.";
+        },"image/png");
+      }else status.textContent="PNG export is not supported in this browser.";
+    });
+  });
+  document.getElementById("shareVideoBtn").addEventListener("click",function(){
+    var pet=currentSharePet();
+    var btn=this;
+    if(!window.MediaRecorder||!canvas.captureStream){
+      status.textContent="Video recording is not supported here — download the PNG instead.";
+      return;
+    }
+    var mime="";
+    ["video/webm;codecs=vp9","video/webm;codecs=vp8","video/webm"].forEach(function(m){
+      if(!mime&&MediaRecorder.isTypeSupported&&MediaRecorder.isTypeSupported(m)) mime=m;
+    });
+    if(!mime){ status.textContent="WebM recording is not supported here — download the PNG instead."; return; }
+    loadPetImage(pet,function(img){
+      var cv=document.createElement("canvas"); cv.width=540; cv.height=960;
+      var ctx=cv.getContext("2d"), chunks=[], start=null;
+      var rec;
+      try{ rec=new MediaRecorder(cv.captureStream(30),{mimeType:mime}); }
+      catch(e){ status.textContent="Video recording failed to start — download the PNG instead."; return; }
+      btn.disabled=true; status.textContent="Recording 3 seconds…";
+      rec.ondataavailable=function(e){ if(e.data&&e.data.size) chunks.push(e.data); };
+      rec.onstop=function(){
+        btn.disabled=false;
+        var blob=new Blob(chunks,{type:"video/webm"});
+        if(blob.size){ download(blob,"untilhome-"+pet.name.replace(/\s+/g,"-").toLowerCase()+"-story.webm");
+          status.textContent="Video downloaded — 3-second WebM story card."; }
+        else status.textContent="Video came out empty — download the PNG instead.";
+        renderPreview();
+      };
+      rec.start();
+      function frame(ts){
+        if(!start) start=ts;
+        var t=Math.min(1,(ts-start)/3000);
+        drawCard(ctx,540,960,pet,img,t);
+        if(t<1) requestAnimationFrame(frame);
+        else rec.stop();
+      }
+      requestAnimationFrame(frame);
+    });
+  });
+
+  renderChallenge(); fillSelect();
+  fetch("pets.json").then(function(r){ if(!r.ok) throw new Error(r.status); return r.json(); })
+    .then(function(list){
+      if(Array.isArray(list)&&list.length){ sharePets=list; renderChallenge(); fillSelect(); }
+    }).catch(function(){ /* fallback pets already rendered */ });
+})();
+</script>
 </body>
 </html>

@@ -31,6 +31,10 @@ Negative results are kept in the repo: feeding photo PCA features directly into 
 
 Rigor checks (`notebook/rigor_checks.py`, results in `notebook/rigor_results.json`): under GroupKFold by rescuer — no rescuer in both train and test — the tabular+text model reaches AUC 0.685 with top-20% precision 74.7% vs the 49.7% base rate (1.50×), so the triage value is not an artefact of rescuer leakage; predicted risk is monotonically calibrated across deciles (ECE 0.018), and precision-when-flagged beats each slice's own base rate for every species, age group and photo-count slice checked.
 
+Multi-photo embeddings were evaluated and **not adopted** (`notebook/multiphoto_eval.py`, results in `notebook/multiphoto_eval.json`): averaging the first ≤3 photo embeddings per pet improved the photo head alone (AUC 0.6515 → 0.6599), but the blended lag-risk AUC at the same 0.2 weight only moved 0.7293 → 0.7303 (**+0.001**), below the pre-registered +0.003 stop-loss threshold. The extra extraction/storage cost was not justified, so the shipped model keeps the single-first-photo head.
+
+The demo also includes a **Community** section — a 7-day fostering challenge with local check-ins and badges, plus a Share Studio that exports 9:16 share cards (PNG, or a 3-second WebM where MediaRecorder is supported) — and a **Bahasa Melayu (BM)** toggle for the core sections, alongside the English default.
+
 ## Architecture
 
 ```mermaid
